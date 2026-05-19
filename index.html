@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6F0">
+<title>Micael · Pocket Guide · September 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6F0;--paper-warm:#F2EAD6;--paper-deep:#ECE2CC;
+  --ink:#1A1A1A;--ink-soft:#4A4A4A;--ink-line:#D4CFC0;
+  --burgundy:#8B2635;--burgundy-dark:#6B1B25;
+  --olive:#5A6B3D;--olive-dark:#3A4A2A;
+  --amber:#D4A574;--amber-light:#E8C49D;--amber-pale:#F2DEC4;
+  --terra:#C77B5E;--blush:#F4D5C9;--pink-soft:#FFE8E0;--green-soft:#C8E6C9;
+  --fd:'Caprasimo',serif;--fs:'Fraunces',serif;--fn:'Outfit',sans-serif;--fh:'Caveat',cursive;
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--fn);background:var(--paper);color:var(--ink);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;padding-bottom:calc(74px + var(--sb))}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hw{font-family:var(--fh);font-weight:600}
+em{font-style:italic}
+strong{font-weight:700}
+
+.page{display:none;animation:fade .25s ease-out}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* MASTHEAD STRIP */
+.mh{background:var(--ink);color:var(--paper);padding:7px 18px;display:flex;justify-content:space-between;align-items:center;font-family:var(--fn);font-size:9px;text-transform:uppercase;letter-spacing:2.5px;font-weight:700}
+.mh .c{font-family:var(--fs);font-style:italic;font-size:11px;text-transform:none;letter-spacing:0;color:var(--amber-light);font-weight:400}
+
+/* TAB HEAD (sticky per page) */
+.th{padding:18px 18px 14px;background:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:50}
+.th-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--fn);font-size:10px;text-transform:uppercase;letter-spacing:2.2px;font-weight:700;margin-bottom:5px}
+.th-top .r{color:var(--ink-soft);font-weight:500}
+.th h1{font-family:var(--fd);font-size:32px;line-height:1;letter-spacing:-.01em;color:var(--ink);font-weight:400}
+.th h1 .b{color:var(--burgundy)}
+.tb{padding:22px 18px 36px;position:relative;z-index:2}
+
+/* COMMON */
+.lbl{display:inline-block;font-family:var(--fn);font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--burgundy);font-weight:800;margin-bottom:6px}
+.bt{font-family:var(--fs);font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:500;color:var(--ink);margin-bottom:8px}
+.bt em{font-style:italic;font-weight:400}
+.bt .b{color:var(--burgundy)}
+.bd{font-family:var(--fs);font-size:15px;color:var(--ink-soft);line-height:1.45;margin-bottom:18px}
+.div{border:none;border-top:1.5px solid var(--ink);margin:30px 0 18px}
+
+/* ====================== HOME ====================== */
+.cover{padding:26px 18px 22px;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.cover-meta{font-family:var(--fn);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;border-bottom:1px dotted var(--ink-line);padding-bottom:8px}
+.cover h1{font-family:var(--fd);font-size:56px;line-height:.9;letter-spacing:-.02em;color:var(--ink);font-weight:400;margin-bottom:8px}
+.cover h1 .b{color:var(--burgundy)}
+.cover .deck{font-family:var(--fs);font-size:16px;line-height:1.4;color:var(--ink-soft);font-style:italic;margin-top:8px}
+
+/* COUNTDOWN — quieter, amber-led */
+.cd{margin:22px 18px 0;background:var(--paper-warm);border:1.5px solid var(--ink);padding:18px 18px 16px;position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.cd::before{content:'destination';position:absolute;top:-9px;left:14px;background:var(--ink);color:var(--paper);padding:2px 9px;font-family:var(--fn);font-size:9px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.cd-n{font-family:var(--fd);font-size:62px;line-height:1;color:var(--burgundy);font-weight:400}
+.cd-n.em{font-size:48px}
+.cd-info .l{font-family:var(--fn);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink);font-weight:700}
+.cd-info .v{font-family:var(--fs);font-size:18px;color:var(--ink);font-weight:500;font-style:italic;margin-top:2px}
+.cd-info .sub{font-family:var(--fh);font-size:18px;color:var(--olive);margin-top:2px}
+
+/* STUDY TRACKER — the 3 lists */
+.tracker{padding:0 18px;margin-top:30px}
+.tr-block{margin-bottom:22px;border:1.5px solid var(--ink);background:var(--paper);position:relative}
+.tr-block::before{position:absolute;top:-9px;left:14px;padding:2px 10px;font-family:var(--fn);font-size:9px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:var(--paper)}
+.tr-now::before{content:'now studying';background:var(--burgundy)}
+.tr-rev::before{content:'reviewing';background:var(--olive)}
+.tr-next::before{content:'coming next';background:var(--ink)}
+
+.tr-hd{padding:16px 16px 8px;border-bottom:1px dotted var(--ink-line)}
+.tr-hd .t{font-family:var(--fs);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.tr-hd .t .b{color:var(--burgundy)}
+.tr-hd .p{font-family:var(--fh);font-size:16px;color:var(--ink-soft);margin-top:1px}
+
+.tr-list{padding:8px 16px 14px}
+.tr-item{display:grid;grid-template-columns:24px 1fr auto;gap:8px;padding:7px 0;align-items:baseline;border-bottom:1px dotted var(--ink-line);font-size:14px}
+.tr-item:last-child{border-bottom:none}
+.tr-item .n{font-family:var(--fd);font-size:14px;color:var(--burgundy);line-height:1}
+.tr-now .tr-item .n{color:var(--burgundy)}
+.tr-rev .tr-item .n{color:var(--olive)}
+.tr-next .tr-item .n{color:var(--ink-soft)}
+.tr-item .nm{font-family:var(--fs);font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.tr-item .nm .pt{display:block;font-family:var(--fh);font-size:14px;color:var(--ink-soft);font-weight:500;margin-top:1px}
+.tr-item .tag{font-family:var(--fn);font-size:9px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--ink-soft);white-space:nowrap;padding:2px 6px;background:var(--paper-warm);border:1px solid var(--ink-line)}
+
+/* QUICK JUMP GRID */
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 18px;margin-top:8px}
+.jump button{background:var(--paper);border:1.5px solid var(--ink);padding:14px 12px;text-align:left;font-family:var(--fn);cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:all .15s}
+.jump button:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.jump button .ico{font-family:var(--fd);font-size:22px;color:var(--burgundy);line-height:1}
+.jump button .nm{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.jump button .ds{font-family:var(--fs);font-size:12px;color:var(--ink-soft);font-style:italic;line-height:1.3}
+
+/* TEACHER NOTE */
+.note{background:var(--paper-warm);border:1.5px solid var(--ink);padding:18px 16px 16px;margin:24px 18px 0;position:relative}
+.note::before{content:'a note';position:absolute;top:-9px;left:14px;background:var(--ink);color:var(--paper);padding:2px 9px;font-family:var(--fn);font-size:9px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.note p{font-family:var(--fs);font-size:14px;line-height:1.5;color:var(--ink);margin-bottom:8px}
+.note p:last-of-type{margin-bottom:0}
+.note .sig{font-family:var(--fh);font-size:20px;color:var(--burgundy);margin-top:8px;text-align:right;font-weight:600;transform:rotate(-2deg)}
+
+/* ====================== GRAMMAR ====================== */
+.modstrip{background:var(--ink);color:var(--paper);margin:0 -18px 22px;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.modstrip .n{font-family:var(--fn);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;color:var(--amber)}
+.modstrip .l{font-family:var(--fs);font-size:14px;font-style:italic;color:var(--paper);font-weight:400}
+.modstrip .pt{font-family:var(--fh);font-size:15px;color:var(--amber-light)}
+
+.gr{margin:0 0 32px}
+.gr-h{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
+.gr-n{font-family:var(--fd);font-size:28px;color:var(--burgundy);line-height:1;font-weight:400}
+.gr-sub{font-family:var(--fn);font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+.gr h2{font-family:var(--fs);font-size:22px;line-height:1.1;letter-spacing:-.01em;color:var(--ink);font-weight:500}
+.gr .gpt{font-family:var(--fh);font-size:16px;color:var(--burgundy);margin-bottom:10px;margin-top:1px;font-weight:600}
+
+.sh{font-family:var(--fn);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--olive);margin:14px 0 6px;padding-bottom:4px;border-bottom:1px dotted var(--olive)}
+
+.rb{background:var(--paper-warm);border-left:4px solid var(--burgundy);padding:11px 13px;margin:8px 0;font-family:var(--fs);font-size:14px;line-height:1.5;color:var(--ink)}
+.rb strong{font-weight:700}
+.rb em{font-style:italic;color:var(--burgundy-dark);font-weight:500}
+.rb.bl{background:var(--blush);border-left-color:var(--terra)}
+.rb.ol{background:#ECEFD6;border-left-color:var(--olive)}
+
+.ctab{background:var(--paper);border:1.5px solid var(--ink);margin:10px 0}
+.crow{display:grid;grid-template-columns:90px 1fr;border-bottom:1px solid var(--ink-line);font-size:13px}
+.crow:last-child{border-bottom:none}
+.crow .pron{font-family:var(--fs);font-weight:600;font-style:italic;padding:7px 10px;background:var(--paper-warm);border-right:1px solid var(--ink-line);color:var(--burgundy)}
+.crow .form{padding:7px 10px;font-family:var(--fn);color:var(--ink);font-size:12.5px}
+
+.ex{list-style:none;margin:8px 0 4px}
+.ex li{font-family:var(--fs);font-size:14px;line-height:1.45;padding:7px 0;border-bottom:1px dotted var(--ink-line);color:var(--ink)}
+.ex li:last-child{border-bottom:none}
+.ex li strong{color:var(--burgundy-dark);font-weight:700}
+.ex .ptl{display:block;font-family:var(--fh);font-size:15px;color:var(--olive);margin-top:1px;line-height:1.25}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.split .c{border:1.5px solid var(--ink);padding:10px;background:var(--paper)}
+.split .ch{font-family:var(--fn);font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--ink-line)}
+.split .ch.s{color:var(--burgundy)}
+.split .ch.o{color:var(--olive)}
+.split ul{list-style:none;font-family:var(--fs);font-size:12.5px;line-height:1.4}
+.split ul li{padding:2px 0}
+.split ul li strong{color:var(--burgundy-dark)}
+
+.vg{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:8px 0}
+.vc{background:var(--paper-warm);border:1px solid var(--ink);padding:7px 9px;font-family:var(--fs);font-size:13px;line-height:1.25}
+.vc .b{font-weight:700;color:var(--burgundy-dark)}
+.vc .p{display:block;font-family:var(--fh);font-size:14px;color:var(--olive);margin-top:0}
+
+.warn{background:var(--blush);border:1.5px dashed var(--burgundy);padding:11px 13px;margin:10px 0;font-family:var(--fs);font-size:13.5px;color:var(--ink);line-height:1.45;position:relative}
+.warn::before{content:'!';position:absolute;top:-12px;left:12px;background:var(--burgundy);color:var(--paper);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;font-family:var(--fs)}
+.warn strong{color:var(--burgundy-dark)}
+
+.pr{background:var(--paper);border:1.5px solid var(--ink);padding:12px 13px;margin:12px 0;position:relative}
+.pr::before{content:'try it';position:absolute;top:-9px;left:13px;background:var(--olive);color:var(--paper);padding:2px 9px;font-family:var(--fn);font-size:9px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.pr-q{font-family:var(--fs);font-size:15px;color:var(--ink);margin:6px 0 10px;font-weight:500}
+.pr-q .gap{display:inline-block;min-width:56px;border-bottom:2px solid var(--burgundy);font-style:italic;color:var(--burgundy);text-align:center;padding:0 4px}
+.pr-ch{display:flex;flex-wrap:wrap;gap:5px}
+.pr-ch button{font-family:var(--fn);font-size:12.5px;padding:7px 12px;background:var(--paper);border:1.5px solid var(--ink);font-weight:600;cursor:pointer;color:var(--ink);transition:all .15s}
+.pr-ch button:active{transform:scale(.96)}
+.pr-ch button.ok{background:var(--green-soft);border-color:var(--olive-dark);color:var(--olive-dark)}
+.pr-ch button.no{background:var(--pink-soft);border-color:var(--burgundy);color:var(--burgundy);text-decoration:line-through}
+
+/* ====================== VOCAB — TRAVEL POCKET GUIDE ====================== */
+.spot-nav{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 20px;padding:0 18px 6px;-webkit-overflow-scrolling:touch}
+.spot-nav::-webkit-scrollbar{display:none}
+.spot-nav button{flex:0 0 auto;font-family:var(--fn);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.spot-nav button .n{font-family:var(--fd);font-size:13px;color:var(--burgundy);font-weight:400}
+.spot-nav button.act{background:var(--ink);color:var(--paper)}
+.spot-nav button.act .n{color:var(--amber)}
+
+.spot{margin-bottom:34px;display:none}
+.spot.act{display:block}
+
+.spot-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-bottom:14px;padding:12px 14px;background:var(--paper-warm);border:1.5px solid var(--ink);border-left-width:6px}
+.spot-head .ic{font-family:var(--fd);font-size:38px;color:var(--burgundy);line-height:1}
+.spot-head .ti{font-family:var(--fs);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1.05}
+.spot-head .pt{font-family:var(--fh);font-size:16px;color:var(--olive);margin-top:1px}
+
+/* "what they say" / "what you say" QA blocks */
+.qa-wrap{margin:12px 0}
+.qa-hd{font-family:var(--fn);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--burgundy);margin:14px 0 8px;padding-bottom:4px;border-bottom:1px dotted var(--burgundy);display:flex;justify-content:space-between;align-items:baseline}
+.qa-hd .hint{font-family:var(--fh);font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink-soft);font-weight:500}
+
+.qa{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:6px}
+.qa-row{background:var(--paper);border:1.5px solid var(--ink);padding:10px 12px}
+.qa-row .en{font-family:var(--fs);font-size:15px;font-weight:500;color:var(--ink);line-height:1.35}
+.qa-row .en strong{color:var(--burgundy-dark);font-weight:700}
+.qa-row .pt{font-family:var(--fh);font-size:15px;color:var(--olive);margin-top:2px;line-height:1.2}
+
+.qa-hd.you{color:var(--olive);border-bottom-color:var(--olive)}
+.qa-you .qa-row{background:var(--paper-warm);border-left:4px solid var(--olive)}
+.qa-you .qa-row .en strong{color:var(--olive-dark)}
+
+/* KEY WORDS for each spot */
+.kw{margin-top:14px}
+.kw-hd{font-family:var(--fn);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--ink);margin:0 0 8px;padding-bottom:4px;border-bottom:1px dotted var(--ink-line)}
+.kw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.kw-card{background:var(--paper);border:1px solid var(--ink);padding:7px 9px}
+.kw-card .en{font-family:var(--fs);font-size:13px;font-weight:600;color:var(--burgundy-dark);line-height:1.2}
+.kw-card .pt{font-family:var(--fh);font-size:14px;color:var(--olive);line-height:1.1}
+
+.tip{display:flex;gap:8px;background:var(--amber-pale);border:1.5px solid var(--ink);padding:11px 13px;margin-top:14px;font-family:var(--fs);font-size:13.5px;line-height:1.4;color:var(--ink)}
+.tip .ic{flex-shrink:0;color:var(--burgundy);font-size:16px;font-family:var(--fd);line-height:1.4}
+.tip strong{color:var(--burgundy-dark)}
+
+/* Universal vocab (compact) */
+.vb{margin:0 0 26px}
+.vb-h{margin-bottom:10px;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+.vb-h h3{font-family:var(--fs);font-size:19px;color:var(--ink);font-weight:500;line-height:1.1}
+.vb-h .p{font-family:var(--fh);font-size:15px;color:var(--burgundy);margin-top:1px}
+.tm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:7px 0;border-bottom:1px dotted var(--ink-line);align-items:baseline}
+.tm-row:last-child{border-bottom:none}
+.tm-row .en{font-family:var(--fs);font-size:14px;color:var(--burgundy-dark);font-weight:600}
+.tm-row .pt{font-family:var(--fh);font-size:15px;color:var(--olive)}
+.tm-row .ex2{grid-column:1/-1;font-family:var(--fs);font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:1px}
+
+/* ====================== DIALOGUE ====================== */
+.scene-nav{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 20px;padding:0 18px 6px;-webkit-overflow-scrolling:touch}
+.scene-nav::-webkit-scrollbar{display:none}
+.scene-nav button{flex:0 0 auto;font-family:var(--fn);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 13px;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.scene-nav button .n{font-family:var(--fd);font-size:13px;color:var(--burgundy);font-weight:400}
+.scene-nav button.act{background:var(--ink);color:var(--paper)}
+.scene-nav button.act .n{color:var(--amber)}
+
+.scene{margin-bottom:26px;display:none}
+.scene.act{display:block}
+.scene-strap{display:flex;justify-content:space-between;align-items:baseline;padding:9px 12px;background:var(--ink);color:var(--paper)}
+.scene-strap .sn{font-family:var(--fd);font-size:13px;color:var(--amber);letter-spacing:.5px}
+.scene-strap .sp{font-family:var(--fs);font-style:italic;font-size:12px;color:var(--paper)}
+.scene-strap .sp .lc{display:block;font-family:var(--fn);font-style:normal;font-size:9px;color:var(--paper-warm);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px;font-weight:600}
+.scene-set{background:var(--paper-warm);padding:9px 14px;font-family:var(--fs);font-style:italic;font-size:13px;color:var(--ink);line-height:1.35;border-left:2px solid var(--burgundy)}
+
+.chat{background:var(--paper);border:1.5px solid var(--ink);border-top:none;padding:12px 10px}
+.msg{display:flex;gap:8px;margin-bottom:9px;align-items:flex-start}
+.msg.right{flex-direction:row-reverse}
+.msg .av{width:28px;height:28px;border:1.5px solid var(--ink);background:var(--paper);font-family:var(--fd);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--burgundy);flex-shrink:0;border-radius:50%}
+.msg .av.you{background:var(--burgundy);color:var(--paper)}
+.msg-bd{max-width:80%;display:flex;flex-direction:column;gap:1px}
+.msg.right .msg-bd{align-items:flex-end}
+.msg .wh{font-family:var(--fn);font-size:9px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+.msg .bub{font-family:var(--fs);font-size:14px;line-height:1.4;color:var(--ink);background:var(--paper-warm);padding:7px 11px;border:1px solid var(--ink);border-radius:13px 13px 13px 4px}
+.msg.right .bub{background:var(--blush);border-radius:13px 13px 4px 13px}
+.msg .bub strong{color:var(--burgundy-dark);font-weight:700}
+.msg .ptn{display:block;font-family:var(--fh);font-size:13px;color:var(--olive);margin-top:2px;line-height:1.15}
+
+.scene-foot{background:var(--paper-warm);border:1.5px solid var(--ink);border-top:none;padding:10px 12px}
+.scene-key{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.scene-key span{font-family:var(--fs);font-style:italic;font-size:11.5px;background:var(--paper);border:1px solid var(--ink);padding:2px 7px;color:var(--burgundy-dark)}
+.scene-tip{display:flex;gap:8px;font-family:var(--fs);font-size:12.5px;line-height:1.4;color:var(--ink)}
+.scene-tip .ic{flex-shrink:0;color:var(--burgundy);font-size:14px}
+.scene-tip strong{color:var(--burgundy-dark)}
+
+/* ====================== PRACTICE / FLASHCARDS ====================== */
+.fc-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:var(--fn);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+.fc-btn{background:var(--paper);border:1.5px solid var(--ink);width:40px;height:40px;font-family:var(--fd);font-size:16px;color:var(--burgundy);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fc-btn:active{transform:scale(.95);background:var(--paper-warm)}
+.fc-count{font-family:var(--fd);font-size:17px;color:var(--ink);font-weight:400;letter-spacing:.5px}
+.fc-cont{perspective:1200px;margin:0 auto;width:100%}
+.fc{position:relative;width:100%;aspect-ratio:5/4;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 16px;box-shadow:5px 5px 0 var(--burgundy)}
+.fc-front .lbl{position:absolute;top:9px;left:13px;font-family:var(--fn);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--burgundy)}
+.fc-back{transform:rotateY(180deg);background:var(--paper-warm);box-shadow:5px 5px 0 var(--olive)}
+.fc-back .lbl{position:absolute;top:9px;left:13px;font-family:var(--fn);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--olive)}
+.fc-word{font-family:var(--fs);font-size:24px;line-height:1.15;text-align:center;color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.fc-back .fc-word{font-family:var(--fh);font-size:28px;color:var(--olive-dark);font-weight:600}
+.fc-ex{font-family:var(--fs);font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:12px;text-align:center;line-height:1.3}
+.fc-hint{font-family:var(--fh);font-size:15px;color:var(--burgundy);text-align:center;margin-top:12px}
+
+/* QUIZ */
+.qz{background:var(--paper);border:1.5px solid var(--ink);padding:18px 14px;margin:14px 0;box-shadow:5px 5px 0 var(--olive)}
+.qz-prog{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qz-bar{flex:1;height:5px;background:var(--ink-line);overflow:hidden}
+.qz-fill{height:100%;background:var(--burgundy);transition:width .3s ease;width:0%}
+.qz-pt{font-family:var(--fn);font-size:10px;font-weight:700;letter-spacing:1px;color:var(--ink-soft);white-space:nowrap}
+.qz-topic{display:inline-block;font-family:var(--fn);font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--burgundy);background:var(--blush);padding:2px 7px;margin-bottom:8px;border:1px solid var(--burgundy)}
+.qz-q{font-family:var(--fs);font-size:17px;line-height:1.3;color:var(--ink);font-weight:500;margin-bottom:3px}
+.qz-qpt{font-family:var(--fh);font-size:14px;color:var(--olive);margin-bottom:12px}
+.qz-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.qz-opt{display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--ink);padding:11px 13px;font-family:var(--fs);font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left;width:100%;transition:all .15s}
+.qz-opt:active{transform:scale(.98);background:var(--paper-warm)}
+.qz-opt:disabled{cursor:default}
+.qz-opt .ltr{font-family:var(--fd);font-size:13px;color:var(--burgundy);width:20px;flex-shrink:0;text-align:center}
+.qz-opt.ok{background:var(--green-soft);border-color:var(--olive-dark)}
+.qz-opt.ok .ltr{color:var(--olive-dark)}
+.qz-opt.no{background:var(--pink-soft);border-color:var(--burgundy);text-decoration:line-through}
+.qz-fb{display:none;padding:11px 13px;font-family:var(--fs);font-size:13.5px;line-height:1.4;margin-bottom:10px;border:1.5px solid}
+.qz-fb.show{display:block}
+.qz-fb.ok{background:var(--green-soft);border-color:var(--olive-dark);color:var(--olive-dark)}
+.qz-fb.no{background:var(--pink-soft);border-color:var(--burgundy);color:var(--burgundy-dark)}
+.qz-act{display:flex;justify-content:flex-end}
+.btn{font-family:var(--fn);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);cursor:pointer;transition:all .2s}
+.btn:active:not(:disabled){transform:translate(1px,1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.qz-res{display:none;text-align:center;padding:18px 8px}
+.qz-res.show{display:block}
+.qz-ring{position:relative;width:160px;height:160px;margin:0 auto 14px}
+.qz-ring svg{transform:rotate(-90deg)}
+.qz-ring .track{fill:none;stroke:var(--ink-line);stroke-width:7}
+.qz-ring .meter{fill:none;stroke:var(--burgundy);stroke-width:7;stroke-linecap:round;stroke-dasharray:439;stroke-dashoffset:439;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.4,1)}
+.qz-ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.qz-ring .num{font-family:var(--fd);font-size:52px;color:var(--burgundy);line-height:1;font-weight:400}
+.qz-ring .of{font-family:var(--fn);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-top:3px}
+.qz-msg{font-family:var(--fs);font-size:16px;line-height:1.3;color:var(--ink);font-style:italic;margin:12px 0 16px;font-weight:500}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:2px solid var(--ink);display:flex;justify-content:space-around;align-items:stretch;padding:0 4px;padding-bottom:var(--sb);z-index:100;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+.bnav-btn{flex:1;background:none;border:none;padding:9px 4px 6px;font-family:var(--fn);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:var(--ink-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-top:3px solid transparent;margin-top:-2px;transition:color .2s}
+.bnav-btn svg{width:22px;height:22px;stroke:var(--ink-soft);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.bnav-btn.act{color:var(--burgundy);border-top-color:var(--burgundy)}
+.bnav-btn.act svg{stroke:var(--burgundy)}
+.bnav-btn:active{background:var(--paper-warm)}
+
+.closing{padding:36px 18px;text-align:center;background:var(--ink);color:var(--paper);margin:30px -18px -36px}
+.closing-q{font-family:var(--fs);font-style:italic;font-size:18px;line-height:1.35;color:var(--paper);margin-bottom:6px}
+.closing-q .am{color:var(--amber)}
+.closing-a{font-family:var(--fn);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--amber-light);font-weight:600;margin-bottom:20px}
+.closing-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;text-align:left;border-top:1px solid var(--paper-warm);padding-top:16px}
+.closing-meta .l{font-family:var(--fn);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:2px}
+.closing-meta .v{font-family:var(--fs);font-size:13.5px;color:var(--paper);font-style:italic}
+
+@media (min-width:520px){
+  body{font-size:16.5px}
+  .cover h1{font-size:68px}
+  .th h1{font-size:36px}
+  .tb,.tracker,.cd,.jump,.note{max-width:600px;margin-left:auto;margin-right:auto}
+  .modstrip{margin-left:-18px;margin-right:-18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HOME ====== -->
+<div class="page active" id="page-home">
+
+<div class="mh">
+  <div>Pocket Guide</div>
+  <div class="c">— for your trip in September —</div>
+  <div>№02</div>
+</div>
+
+<section class="cover">
+  <div class="cover-meta">
+    <div>Lesson 02</div>
+    <div>September 2026</div>
+  </div>
+  <h1>Building<br><span class="b">up</span>.</h1>
+  <p class="deck">A pocket guide. Seven grammar pillars, six conversations, every place you'll set foot in.</p>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="cd">
+  <div class="cd-n" id="cdNum">🌴</div>
+  <div class="cd-info">
+    <div class="l">Days until takeoff</div>
+    <div class="v">Orlando, FL · September 2026</div>
+    <div class="sub">Disney · Universal · Jake's shop</div>
+  </div>
+</div>
+
+<!-- STUDY TRACKER — 3 lists -->
+<div class="tracker">
+
+  <div class="tr-block tr-now">
+    <div class="tr-hd">
+      <div class="t">Now <span class="b">studying</span>.</div>
+      <div class="p">o que você tá vendo nesta lição</div>
+    </div>
+    <div class="tr-list">
+      <div class="tr-item"><div class="n">01</div><div class="nm">Possessives — the full guide<span class="pt">my, mine, your, yours · Saxon 's</span></div><div class="tag">Grammar</div></div>
+      <div class="tr-item"><div class="n">02</div><div class="nm">Object pronouns<span class="pt">me, you, him, her, us, them</span></div><div class="tag">Grammar</div></div>
+      <div class="tr-item"><div class="n">03</div><div class="nm">Past simple<span class="pt">regulares + 18 irregulares</span></div><div class="tag">Grammar</div></div>
+      <div class="tr-item"><div class="n">04</div><div class="nm">Going to<span class="pt">planos no futuro</span></div><div class="tag">Grammar</div></div>
+      <div class="tr-item"><div class="n">05</div><div class="nm">Present continuous<span class="pt">agora · arranjos futuros</span></div><div class="tag">Grammar</div></div>
+      <div class="tr-item"><div class="n">06</div><div class="nm">Comparatives &amp; superlatives<span class="pt">bigger · better · the best</span></div><div class="tag">Grammar</div></div>
+      <div class="tr-item"><div class="n">07</div><div class="nm">Some / any / much / many<span class="pt">quantidade no A2</span></div><div class="tag">Grammar</div></div>
+    </div>
+  </div>
+
+  <div class="tr-block tr-rev">
+    <div class="tr-hd">
+      <div class="t">Reviewing.</div>
+      <div class="p">não esquece o que já aprendeu</div>
+    </div>
+    <div class="tr-list">
+      <div class="tr-item"><div class="n">★</div><div class="nm">TO BE — am, is, are<span class="pt">presente do verbo ser/estar</span></div><div class="tag">L01</div></div>
+      <div class="tr-item"><div class="n">★</div><div class="nm">Subject pronouns<span class="pt">I, you, he, she, we, they</span></div><div class="tag">L01</div></div>
+      <div class="tr-item"><div class="n">★</div><div class="nm">Articles a / an / the<span class="pt">a barber, an apple, the hotel</span></div><div class="tag">L01</div></div>
+      <div class="tr-item"><div class="n">★</div><div class="nm">Present simple<span class="pt">I work · she works · do you live?</span></div><div class="tag">L01</div></div>
+      <div class="tr-item"><div class="n">★</div><div class="nm">Basic question words<span class="pt">what, who, where, when, how</span></div><div class="tag">L01</div></div>
+    </div>
+  </div>
+
+  <div class="tr-block tr-next">
+    <div class="tr-hd">
+      <div class="t">Coming <span class="b">next</span>.</div>
+      <div class="p">o que vem pela frente até embarcar</div>
+    </div>
+    <div class="tr-list">
+      <div class="tr-item"><div class="n">03</div><div class="nm">Airport &amp; Immigration<span class="pt">listening em sotaque americano</span></div><div class="tag">Week 4</div></div>
+      <div class="tr-item"><div class="n">04</div><div class="nm">Hotels, Uber &amp; transport<span class="pt">check-in, direções, Uber phrases</span></div><div class="tag">Week 6</div></div>
+      <div class="tr-item"><div class="n">05</div><div class="nm">Eating out, American style<span class="pt">diners, ordering, tipping</span></div><div class="tag">Week 8</div></div>
+      <div class="tr-item"><div class="n">06</div><div class="nm">Disney &amp; Universal survival<span class="pt">filas, FastPass, fireworks</span></div><div class="tag">Week 12</div></div>
+      <div class="tr-item"><div class="n">07</div><div class="nm">Shopping &amp; money<span class="pt">outlets, tamanhos, taxas</span></div><div class="tag">Week 14</div></div>
+      <div class="tr-item"><div class="n">08</div><div class="nm">Final review + emergencies<span class="pt">sick, lost, locked out</span></div><div class="tag">Week 16</div></div>
+      <div class="tr-item"><div class="n">★</div><div class="nm">Departure — Orlando<span class="pt">você vai estar pronto</span></div><div class="tag">Sep 2026</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- QUICK JUMP -->
+<div class="jump">
+  <button data-go="vocab"><span class="ico">⟶</span><span class="nm">Pocket Guide</span><span class="ds">o que dizer em cada lugar</span></button>
+  <button data-go="talk"><span class="ico">⟶</span><span class="nm">Talk</span><span class="ds">6 cenas com Jake e o resto</span></button>
+  <button data-go="grammar"><span class="ico">⟶</span><span class="nm">Grammar</span><span class="ds">os 7 pilares da lição</span></button>
+  <button data-go="practice"><span class="ico">⟶</span><span class="nm">Practice</span><span class="ds">flashcards + quiz</span></button>
+</div>
+
+<div class="note">
+  <p>Esse site é guia, não livro. Antes de dormir, abre a aba <strong>Practice</strong>. Antes de cada cena real (passar imigração, pedir café), abre a aba <strong>Pocket Guide</strong> no lugar certo.</p>
+  <p>Grammar é pra estudar uma vez bem feito. Pocket Guide é pra usar.</p>
+  <p class="sig">— Guilherme</p>
+</div>
+
+</div>
+
+<!-- ====== POCKET GUIDE (VOCAB) ====== -->
+<div class="page" id="page-vocab">
+
+<div class="th">
+  <div class="th-top">
+    <div>Pocket Guide</div>
+    <div class="r">o que dizer onde</div>
+  </div>
+  <h1>The <span class="b">pocket</span>.</h1>
+</div>
+
+<div class="tb">
+
+  <p class="bd">Cada lugar tem quatro coisas: <strong>o que vão te perguntar</strong>, <strong>o que você responde</strong>, <strong>palavras-chave</strong>, e uma <strong>dica</strong>. Antes de cada situação real, abre o lugar certo aqui.</p>
+
+  <div class="spot-nav" id="spotNav">
+    <button data-spot="airport" class="act"><span class="n">01</span> Airport</button>
+    <button data-spot="uber"><span class="n">02</span> Uber</button>
+    <button data-spot="hotel"><span class="n">03</span> Hotel</button>
+    <button data-spot="diner"><span class="n">04</span> Diner</button>
+    <button data-spot="parks"><span class="n">05</span> Parks</button>
+    <button data-spot="shop"><span class="n">06</span> Shopping</button>
+    <button data-spot="emergency"><span class="n">07</span> Emergency</button>
+    <button data-spot="basics"><span class="n">★</span> Basics</button>
+  </div>
+
+  <!-- AIRPORT -->
+  <section class="spot act" id="spot-airport">
+    <div class="spot-head">
+      <div class="ic">01</div>
+      <div>
+        <div class="ti">Airport &amp; Immigration</div>
+        <div class="pt">no aeroporto e na imigração</div>
+      </div>
+    </div>
+
+    <div class="qa-hd">What the officer asks <span class="hint">— o que ele pergunta</span></div>
+    <div class="qa">
+      <div class="qa-row"><div class="en"><strong>Passport</strong>, please.</div><div class="pt">passaporte, por favor</div></div>
+      <div class="qa-row"><div class="en">What's the <strong>purpose</strong> of your visit?</div><div class="pt">qual o motivo da viagem?</div></div>
+      <div class="qa-row"><div class="en">How <strong>long</strong> are you staying?</div><div class="pt">quanto tempo vai ficar?</div></div>
+      <div class="qa-row"><div class="en"><strong>Where</strong> are you staying?</div><div class="pt">onde vai ficar?</div></div>
+      <div class="qa-row"><div class="en">First time in the US?</div><div class="pt">é a primeira vez nos EUA?</div></div>
+      <div class="qa-row"><div class="en">Any friends or family here?</div><div class="pt">algum amigo ou família aqui?</div></div>
+      <div class="qa-row"><div class="en">What's your <strong>job</strong> back home?</div><div class="pt">qual seu trabalho no seu país?</div></div>
+      <div class="qa-row"><div class="en">How <strong>much cash</strong> are you bringing?</div><div class="pt">quanto dinheiro tá trazendo?</div></div>
+      <div class="qa-row"><div class="en">Look at the camera. Fingers on the scanner.</div><div class="pt">olha pra câmera. dedos no leitor.</div></div>
+    </div>
+
+    <div class="qa-hd you">What you say <span class="hint">— suas respostas</span></div>
+    <div class="qa qa-you">
+      <div class="qa-row"><div class="en">Tourism. I'm visiting Disney with my girlfriend.</div><div class="pt">turismo. vou visitar a Disney com minha namorada.</div></div>
+      <div class="qa-row"><div class="en">Fourteen days. We're leaving on September 19th.</div><div class="pt">14 dias. saímos dia 19 de setembro.</div></div>
+      <div class="qa-row"><div class="en">At the Rosen Inn, on International Drive.</div><div class="pt">no Rosen Inn, na International Drive.</div></div>
+      <div class="qa-row"><div class="en">Yes, my first time.</div><div class="pt">sim, primeira vez.</div></div>
+      <div class="qa-row"><div class="en">One friend — Jake. He's a barber too.</div><div class="pt">um amigo — Jake. ele é barbeiro também.</div></div>
+      <div class="qa-row"><div class="en">I'm a barber. I have my own shop in São Paulo.</div><div class="pt">sou barbeiro. tenho meu próprio salão em SP.</div></div>
+      <div class="qa-row"><div class="en">About 800 dollars. The rest is on my card.</div><div class="pt">uns 800 dólares. o resto tá no cartão.</div></div>
+      <div class="qa-row"><div class="en">Thank you very much! Have a good day.</div><div class="pt">muito obrigado! tenha um bom dia.</div></div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Key words · 12 palavras</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">passport</div><div class="pt">passaporte</div></div>
+        <div class="kw-card"><div class="en">boarding pass</div><div class="pt">cartão de embarque</div></div>
+        <div class="kw-card"><div class="en">customs</div><div class="pt">alfândega</div></div>
+        <div class="kw-card"><div class="en">luggage / bag</div><div class="pt">bagagem / mala</div></div>
+        <div class="kw-card"><div class="en">carry-on</div><div class="pt">bagagem de mão</div></div>
+        <div class="kw-card"><div class="en">gate</div><div class="pt">portão</div></div>
+        <div class="kw-card"><div class="en">terminal</div><div class="pt">terminal</div></div>
+        <div class="kw-card"><div class="en">arrival / departure</div><div class="pt">chegada / partida</div></div>
+        <div class="kw-card"><div class="en">delayed / on time</div><div class="pt">atrasado / no horário</div></div>
+        <div class="kw-card"><div class="en">connection</div><div class="pt">conexão</div></div>
+        <div class="kw-card"><div class="en">tourism / vacation</div><div class="pt">turismo / férias</div></div>
+        <div class="kw-card"><div class="en">return ticket</div><div class="pt">passagem de volta</div></div>
+      </div>
+    </div>
+
+    <div class="tip"><span class="ic">★</span><div><strong>Quatro perguntas certas, sempre:</strong> por quê, quanto tempo, onde, quanto de grana. Respostas curtas. Não conte história — não te perguntaram. A fila anda mais rápido e a vibe fica melhor.</div></div>
+  </section>
+
+  <!-- UBER -->
+  <section class="spot" id="spot-uber">
+    <div class="spot-head">
+      <div class="ic">02</div>
+      <div>
+        <div class="ti">Uber &amp; getting around</div>
+        <div class="pt">Uber, ônibus, direções</div>
+      </div>
+    </div>
+
+    <div class="qa-hd">What the driver might say</div>
+    <div class="qa">
+      <div class="qa-row"><div class="en">Are you <strong>Micael</strong>?</div><div class="pt">você é o Micael?</div></div>
+      <div class="qa-row"><div class="en">Going to <strong>Rosen Inn</strong>, right?</div><div class="pt">indo pro Rosen Inn, certo?</div></div>
+      <div class="qa-row"><div class="en">Where are you from?</div><div class="pt">de onde você é?</div></div>
+      <div class="qa-row"><div class="en">First time in Orlando?</div><div class="pt">primeira vez em Orlando?</div></div>
+      <div class="qa-row"><div class="en">Need help with your bags?</div><div class="pt">precisa de ajuda com as malas?</div></div>
+      <div class="qa-row"><div class="en">Mind if I take the highway?</div><div class="pt">posso pegar a rodovia?</div></div>
+      <div class="qa-row"><div class="en">We're here!</div><div class="pt">chegamos!</div></div>
+    </div>
+
+    <div class="qa-hd you">What you say</div>
+    <div class="qa qa-you">
+      <div class="qa-row"><div class="en">Yes, that's me. Hi!</div><div class="pt">sim, sou eu. oi!</div></div>
+      <div class="qa-row"><div class="en">Yes, please. Thank you!</div><div class="pt">sim, por favor. obrigado!</div></div>
+      <div class="qa-row"><div class="en">From Brazil — São Paulo.</div><div class="pt">do Brasil — São Paulo.</div></div>
+      <div class="qa-row"><div class="en">Yes, our first time! Any tips?</div><div class="pt">sim, primeira vez! tem alguma dica?</div></div>
+      <div class="qa-row"><div class="en">Could you turn the AC up? It's hot.</div><div class="pt">pode aumentar o ar? tá quente.</div></div>
+      <div class="qa-row"><div class="en">How long is the ride?</div><div class="pt">quanto tempo de viagem?</div></div>
+      <div class="qa-row"><div class="en">Thanks, have a good one!</div><div class="pt">valeu, bom dia/tarde!</div></div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Key words</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">pickup / drop-off</div><div class="pt">embarque / desembarque</div></div>
+        <div class="kw-card"><div class="en">trunk</div><div class="pt">porta-malas</div></div>
+        <div class="kw-card"><div class="en">seatbelt</div><div class="pt">cinto de segurança</div></div>
+        <div class="kw-card"><div class="en">AC (air conditioning)</div><div class="pt">ar-condicionado</div></div>
+        <div class="kw-card"><div class="en">highway / freeway</div><div class="pt">rodovia</div></div>
+        <div class="kw-card"><div class="en">traffic</div><div class="pt">trânsito</div></div>
+        <div class="kw-card"><div class="en">downtown</div><div class="pt">centro</div></div>
+        <div class="kw-card"><div class="en">block</div><div class="pt">quarteirão</div></div>
+        <div class="kw-card"><div class="en">corner</div><div class="pt">esquina</div></div>
+        <div class="kw-card"><div class="en">tip (verb &amp; noun)</div><div class="pt">gorjeta</div></div>
+        <div class="kw-card"><div class="en">cash / card</div><div class="pt">dinheiro / cartão</div></div>
+        <div class="kw-card"><div class="en">ride / trip</div><div class="pt">corrida / viagem</div></div>
+      </div>
+    </div>
+
+    <div class="tip"><span class="ic">★</span><div><strong>Dá gorjeta no Uber.</strong> Não é obrigatório, mas é normal. 15–20% direto no app depois da corrida. Faz a vida do motorista melhor e fica a fama de turista legal.</div></div>
+  </section>
+
+  <!-- HOTEL -->
+  <section class="spot" id="spot-hotel">
+    <div class="spot-head">
+      <div class="ic">03</div>
+      <div>
+        <div class="ti">Hotel — check-in &amp; check-out</div>
+        <div class="pt">no hotel</div>
+      </div>
+    </div>
+
+    <div class="qa-hd">What the front desk asks</div>
+    <div class="qa">
+      <div class="qa-row"><div class="en">How can I help you?</div><div class="pt">como posso ajudar?</div></div>
+      <div class="qa-row"><div class="en">What's your <strong>last name</strong>?</div><div class="pt">qual seu sobrenome?</div></div>
+      <div class="qa-row"><div class="en">Can I see your <strong>passport</strong> and a <strong>credit card</strong>?</div><div class="pt">posso ver seu passaporte e um cartão?</div></div>
+      <div class="qa-row"><div class="en">How many <strong>nights</strong>?</div><div class="pt">quantas noites?</div></div>
+      <div class="qa-row"><div class="en">Do you have any questions about the hotel?</div><div class="pt">tem alguma pergunta sobre o hotel?</div></div>
+      <div class="qa-row"><div class="en">Need help with your bags?</div><div class="pt">precisa de ajuda com as malas?</div></div>
+      <div class="qa-row"><div class="en">Enjoy your stay!</div><div class="pt">aproveite sua estadia!</div></div>
+    </div>
+
+    <div class="qa-hd you">What you say</div>
+    <div class="qa qa-you">
+      <div class="qa-row"><div class="en">Hi! Check-in, please. My name is Micael Silva.</div><div class="pt">oi! check-in por favor. meu nome é Micael Silva.</div></div>
+      <div class="qa-row"><div class="en">I have a reservation for 14 nights.</div><div class="pt">tenho reserva pra 14 noites.</div></div>
+      <div class="qa-row"><div class="en">Here you go. (entregando documento)</div><div class="pt">aqui está.</div></div>
+      <div class="qa-row"><div class="en">What time is <strong>breakfast</strong>?</div><div class="pt">a que horas é o café?</div></div>
+      <div class="qa-row"><div class="en">Is breakfast <strong>included</strong>?</div><div class="pt">o café tá incluso?</div></div>
+      <div class="qa-row"><div class="en">What's the <strong>wifi</strong> password?</div><div class="pt">qual a senha do wifi?</div></div>
+      <div class="qa-row"><div class="en">Could I get <strong>extra towels</strong>?</div><div class="pt">poderia me dar toalhas extras?</div></div>
+      <div class="qa-row"><div class="en">Could you call me a taxi/Uber?</div><div class="pt">pode me chamar um táxi/Uber?</div></div>
+      <div class="qa-row"><div class="en">I'd like to check out, please.</div><div class="pt">gostaria de fazer check-out.</div></div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Key words</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">reservation</div><div class="pt">reserva</div></div>
+        <div class="kw-card"><div class="en">check-in / check-out</div><div class="pt">entrar / sair</div></div>
+        <div class="kw-card"><div class="en">key card</div><div class="pt">cartão da porta</div></div>
+        <div class="kw-card"><div class="en">deposit</div><div class="pt">caução</div></div>
+        <div class="kw-card"><div class="en">housekeeping</div><div class="pt">camareira</div></div>
+        <div class="kw-card"><div class="en">towel / soap</div><div class="pt">toalha / sabonete</div></div>
+        <div class="kw-card"><div class="en">mini-fridge</div><div class="pt">frigobar</div></div>
+        <div class="kw-card"><div class="en">safe</div><div class="pt">cofre</div></div>
+        <div class="kw-card"><div class="en">elevator</div><div class="pt">elevador</div></div>
+        <div class="kw-card"><div class="en">floor</div><div class="pt">andar</div></div>
+        <div class="kw-card"><div class="en">lobby</div><div class="pt">recepção/lobby</div></div>
+        <div class="kw-card"><div class="en">shuttle</div><div class="pt">van do hotel</div></div>
+      </div>
+    </div>
+
+    <div class="tip"><span class="ic">★</span><div><strong>Caução de 100 dólares.</strong> Eles seguram no cartão, não cobram. Some sozinho 2 a 7 dias depois do check-out. Não surta quando aparecer no extrato.</div></div>
+  </section>
+
+  <!-- DINER -->
+  <section class="spot" id="spot-diner">
+    <div class="spot-head">
+      <div class="ic">04</div>
+      <div>
+        <div class="ti">Diner &amp; restaurants</div>
+        <div class="pt">no restaurante</div>
+      </div>
+    </div>
+
+    <div class="qa-hd">What the server says</div>
+    <div class="qa">
+      <div class="qa-row"><div class="en">How many?</div><div class="pt">quantas pessoas?</div></div>
+      <div class="qa-row"><div class="en">Coffee, sweetie?</div><div class="pt">café, querido?</div></div>
+      <div class="qa-row"><div class="en">Do you need a minute?</div><div class="pt">precisa de um minutinho?</div></div>
+      <div class="qa-row"><div class="en">What can I get for you?</div><div class="pt">o que posso te trazer?</div></div>
+      <div class="qa-row"><div class="en">How do you want your <strong>eggs</strong>?</div><div class="pt">como quer os ovos?</div></div>
+      <div class="qa-row"><div class="en">Anything to drink?</div><div class="pt">algo pra beber?</div></div>
+      <div class="qa-row"><div class="en">Want a <strong>refill</strong>?</div><div class="pt">quer mais? (encher de novo)</div></div>
+      <div class="qa-row"><div class="en">Anything else?</div><div class="pt">mais alguma coisa?</div></div>
+      <div class="qa-row"><div class="en">How was everything?</div><div class="pt">como tava tudo?</div></div>
+      <div class="qa-row"><div class="en">Here's your <strong>check</strong>.</div><div class="pt">aqui sua conta.</div></div>
+    </div>
+
+    <div class="qa-hd you">What you say</div>
+    <div class="qa qa-you">
+      <div class="qa-row"><div class="en">A table for two, please.</div><div class="pt">mesa pra dois, por favor.</div></div>
+      <div class="qa-row"><div class="en">Yes, please. / No, thanks.</div><div class="pt">sim, por favor. / não, obrigado.</div></div>
+      <div class="qa-row"><div class="en">I'll have the pancakes.</div><div class="pt">vou querer as panquecas.</div></div>
+      <div class="qa-row"><div class="en">Scrambled, please.</div><div class="pt">mexidos, por favor. (ovos)</div></div>
+      <div class="qa-row"><div class="en">Could I have some orange juice?</div><div class="pt">poderia me trazer um suco de laranja?</div></div>
+      <div class="qa-row"><div class="en">Could I get this <strong>without</strong> onions?</div><div class="pt">poderia vir sem cebola?</div></div>
+      <div class="qa-row"><div class="en">Is the tip included?</div><div class="pt">a gorjeta tá inclusa?</div></div>
+      <div class="qa-row"><div class="en">Could we get the check, please?</div><div class="pt">poderia trazer a conta, por favor?</div></div>
+      <div class="qa-row"><div class="en">Can I pay with a card?</div><div class="pt">posso pagar no cartão?</div></div>
+      <div class="qa-row"><div class="en">Can I get this <strong>to go</strong>?</div><div class="pt">pode embalar pra viagem?</div></div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Eggs — the 4 answers</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">scrambled</div><div class="pt">mexidos</div></div>
+        <div class="kw-card"><div class="en">sunny-side up</div><div class="pt">frito, gema mole</div></div>
+        <div class="kw-card"><div class="en">over-easy</div><div class="pt">virado, gema mole</div></div>
+        <div class="kw-card"><div class="en">over-hard</div><div class="pt">virado, gema dura</div></div>
+      </div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Key words</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">menu</div><div class="pt">cardápio</div></div>
+        <div class="kw-card"><div class="en">appetizer / starter</div><div class="pt">entrada</div></div>
+        <div class="kw-card"><div class="en">main course</div><div class="pt">prato principal</div></div>
+        <div class="kw-card"><div class="en">side / side dish</div><div class="pt">acompanhamento</div></div>
+        <div class="kw-card"><div class="en">dessert</div><div class="pt">sobremesa</div></div>
+        <div class="kw-card"><div class="en">check / bill</div><div class="pt">conta</div></div>
+        <div class="kw-card"><div class="en">tip</div><div class="pt">gorjeta</div></div>
+        <div class="kw-card"><div class="en">refill</div><div class="pt">reposição (bebida)</div></div>
+        <div class="kw-card"><div class="en">to go / take-out</div><div class="pt">pra viagem</div></div>
+        <div class="kw-card"><div class="en">straw / napkin</div><div class="pt">canudo / guardanapo</div></div>
+        <div class="kw-card"><div class="en">spicy / mild</div><div class="pt">picante / suave</div></div>
+        <div class="kw-card"><div class="en">rare / well-done</div><div class="pt">mal / bem passado</div></div>
+      </div>
+    </div>
+
+    <div class="tip"><span class="ic">★</span><div><strong>Gorjeta é 15–20%.</strong> Não é "opcional" como no Brasil — é parte do salário deles. Some na conta ou no cartão. Menos que 15% só se o serviço foi muito ruim.</div></div>
+  </section>
+
+  <!-- PARKS -->
+  <section class="spot" id="spot-parks">
+    <div class="spot-head">
+      <div class="ic">05</div>
+      <div>
+        <div class="ti">Disney &amp; Universal</div>
+        <div class="pt">nos parques</div>
+      </div>
+    </div>
+
+    <div class="qa-hd">What Cast Members &amp; team members say</div>
+    <div class="qa">
+      <div class="qa-row"><div class="en">Welcome to <strong>Magic Kingdom</strong>!</div><div class="pt">bem-vindo ao Magic Kingdom!</div></div>
+      <div class="qa-row"><div class="en">Tickets, please.</div><div class="pt">ingressos, por favor.</div></div>
+      <div class="qa-row"><div class="en">Bags on the table for inspection.</div><div class="pt">bolsas na mesa pra inspeção.</div></div>
+      <div class="qa-row"><div class="en">Are you a <strong>Lightning Lane</strong>?</div><div class="pt">tem fila rápida?</div></div>
+      <div class="qa-row"><div class="en">Watch your step.</div><div class="pt">cuidado com o degrau.</div></div>
+      <div class="qa-row"><div class="en">Stay seated until we stop.</div><div class="pt">fique sentado até a gente parar.</div></div>
+      <div class="qa-row"><div class="en">Have a <strong>magical</strong> day!</div><div class="pt">tenha um dia mágico!</div></div>
+      <div class="qa-row"><div class="en">Single rider?</div><div class="pt">só uma pessoa? (fila solo)</div></div>
+    </div>
+
+    <div class="qa-hd you">What you say</div>
+    <div class="qa qa-you">
+      <div class="qa-row"><div class="en">Two adults, please.</div><div class="pt">dois adultos, por favor.</div></div>
+      <div class="qa-row"><div class="en">How long is the line?</div><div class="pt">quanto tempo de fila?</div></div>
+      <div class="qa-row"><div class="en">Where's <strong>Space Mountain</strong>?</div><div class="pt">onde fica a Space Mountain?</div></div>
+      <div class="qa-row"><div class="en">Is this the line for the ride?</div><div class="pt">é essa a fila do brinquedo?</div></div>
+      <div class="qa-row"><div class="en">Could you take a picture of us?</div><div class="pt">pode tirar uma foto da gente?</div></div>
+      <div class="qa-row"><div class="en">What time are the <strong>fireworks</strong>?</div><div class="pt">a que horas é a queima de fogos?</div></div>
+      <div class="qa-row"><div class="en">Where's the closest <strong>bathroom</strong>?</div><div class="pt">onde é o banheiro mais próximo?</div></div>
+      <div class="qa-row"><div class="en">My first time here!</div><div class="pt">minha primeira vez aqui!</div></div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Key words</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">ride / attraction</div><div class="pt">brinquedo / atração</div></div>
+        <div class="kw-card"><div class="en">roller coaster</div><div class="pt">montanha-russa</div></div>
+        <div class="kw-card"><div class="en">line / queue</div><div class="pt">fila</div></div>
+        <div class="kw-card"><div class="en">Lightning Lane</div><div class="pt">fila rápida (Disney)</div></div>
+        <div class="kw-card"><div class="en">Express Pass</div><div class="pt">fila rápida (Universal)</div></div>
+        <div class="kw-card"><div class="en">single rider</div><div class="pt">fila pra uma pessoa</div></div>
+        <div class="kw-card"><div class="en">height requirement</div><div class="pt">altura mínima</div></div>
+        <div class="kw-card"><div class="en">locker</div><div class="pt">armário</div></div>
+        <div class="kw-card"><div class="en">stroller</div><div class="pt">carrinho de bebê</div></div>
+        <div class="kw-card"><div class="en">parade</div><div class="pt">desfile</div></div>
+        <div class="kw-card"><div class="en">fireworks</div><div class="pt">queima de fogos</div></div>
+        <div class="kw-card"><div class="en">souvenir</div><div class="pt">lembrança</div></div>
+      </div>
+    </div>
+
+    <div class="tip"><span class="ic">★</span><div><strong>Cast Members adoram conversa fiada.</strong> Eles são treinados pra ser amigáveis. Pergunta de onde são, fala que é a primeira vez sua, sorri. A fila anda do mesmo jeito mas a experiência fica 10× melhor.</div></div>
+  </section>
+
+  <!-- SHOPPING -->
+  <section class="spot" id="spot-shop">
+    <div class="spot-head">
+      <div class="ic">06</div>
+      <div>
+        <div class="ti">Shopping &amp; money</div>
+        <div class="pt">comprando coisas</div>
+      </div>
+    </div>
+
+    <div class="qa-hd">What the cashier asks</div>
+    <div class="qa">
+      <div class="qa-row"><div class="en">Did you find everything OK?</div><div class="pt">encontrou tudo ok?</div></div>
+      <div class="qa-row"><div class="en">Are you a member?</div><div class="pt">é cliente cadastrado?</div></div>
+      <div class="qa-row"><div class="en">Cash or card?</div><div class="pt">dinheiro ou cartão?</div></div>
+      <div class="qa-row"><div class="en">Credit or debit?</div><div class="pt">crédito ou débito?</div></div>
+      <div class="qa-row"><div class="en">Do you want a <strong>bag</strong>?</div><div class="pt">quer sacola?</div></div>
+      <div class="qa-row"><div class="en">Do you want the <strong>receipt</strong>?</div><div class="pt">quer o recibo?</div></div>
+      <div class="qa-row"><div class="en">Have a good one!</div><div class="pt">tenha um bom dia!</div></div>
+    </div>
+
+    <div class="qa-hd you">What you say</div>
+    <div class="qa qa-you">
+      <div class="qa-row"><div class="en">How <strong>much</strong> is this?</div><div class="pt">quanto é isso?</div></div>
+      <div class="qa-row"><div class="en">Do you have this in size <strong>medium</strong>?</div><div class="pt">tem isso no tamanho M?</div></div>
+      <div class="qa-row"><div class="en">Do you have this in another <strong>color</strong>?</div><div class="pt">tem em outra cor?</div></div>
+      <div class="qa-row"><div class="en">Where's the <strong>fitting room</strong>?</div><div class="pt">onde é o provador?</div></div>
+      <div class="qa-row"><div class="en">Can I <strong>try</strong> this on?</div><div class="pt">posso experimentar?</div></div>
+      <div class="qa-row"><div class="en">Is this on <strong>sale</strong>?</div><div class="pt">isso tá em promoção?</div></div>
+      <div class="qa-row"><div class="en">Does the price <strong>include tax</strong>?</div><div class="pt">o preço já tá com imposto?</div></div>
+      <div class="qa-row"><div class="en">I'll take it.</div><div class="pt">vou levar.</div></div>
+      <div class="qa-row"><div class="en">Can I <strong>return</strong> this if I change my mind?</div><div class="pt">posso devolver se eu mudar de ideia?</div></div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Sizes &amp; money</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">small / medium / large</div><div class="pt">P / M / G</div></div>
+        <div class="kw-card"><div class="en">extra large / XL</div><div class="pt">GG</div></div>
+        <div class="kw-card"><div class="en">fitting room</div><div class="pt">provador</div></div>
+        <div class="kw-card"><div class="en">on sale</div><div class="pt">em promoção</div></div>
+        <div class="kw-card"><div class="en">discount</div><div class="pt">desconto</div></div>
+        <div class="kw-card"><div class="en">tax</div><div class="pt">imposto</div></div>
+        <div class="kw-card"><div class="en">receipt</div><div class="pt">recibo</div></div>
+        <div class="kw-card"><div class="en">refund</div><div class="pt">reembolso</div></div>
+        <div class="kw-card"><div class="en">exchange</div><div class="pt">troca</div></div>
+        <div class="kw-card"><div class="en">outlet</div><div class="pt">outlet</div></div>
+        <div class="kw-card"><div class="en">cash / change</div><div class="pt">dinheiro / troco</div></div>
+        <div class="kw-card"><div class="en">price tag</div><div class="pt">etiqueta de preço</div></div>
+      </div>
+    </div>
+
+    <div class="tip"><span class="ic">★</span><div><strong>Preço de etiqueta NÃO é preço final.</strong> O imposto entra só no caixa — em Orlando, +6.5%. Calcula 7% a mais mentalmente pra não levar susto.</div></div>
+  </section>
+
+  <!-- EMERGENCY -->
+  <section class="spot" id="spot-emergency">
+    <div class="spot-head">
+      <div class="ic">07</div>
+      <div>
+        <div class="ti">Emergency &amp; problems</div>
+        <div class="pt">se algo der errado</div>
+      </div>
+    </div>
+
+    <div class="qa-hd">What you say <span class="hint">— em ordem de gravidade</span></div>
+    <div class="qa qa-you">
+      <div class="qa-row"><div class="en">Excuse me, can you help me?</div><div class="pt">com licença, pode me ajudar?</div></div>
+      <div class="qa-row"><div class="en">I'm <strong>lost</strong>.</div><div class="pt">tô perdido.</div></div>
+      <div class="qa-row"><div class="en">I don't <strong>understand</strong>. Could you repeat?</div><div class="pt">não entendi. pode repetir?</div></div>
+      <div class="qa-row"><div class="en">Could you speak <strong>slower</strong>, please?</div><div class="pt">pode falar mais devagar, por favor?</div></div>
+      <div class="qa-row"><div class="en">I don't <strong>speak much English</strong>. Sorry!</div><div class="pt">não falo muito inglês. desculpa!</div></div>
+      <div class="qa-row"><div class="en">I <strong>lost</strong> my phone / passport / wallet.</div><div class="pt">perdi meu celular / passaporte / carteira.</div></div>
+      <div class="qa-row"><div class="en">I'm not feeling <strong>well</strong>.</div><div class="pt">não tô me sentindo bem.</div></div>
+      <div class="qa-row"><div class="en">Where's the nearest <strong>pharmacy</strong>?</div><div class="pt">onde é a farmácia mais próxima?</div></div>
+      <div class="qa-row"><div class="en">I need a <strong>doctor</strong>.</div><div class="pt">preciso de um médico.</div></div>
+      <div class="qa-row"><div class="en">Please call <strong>911</strong>.</div><div class="pt">por favor, chama o 911 (polícia/ambulância).</div></div>
+      <div class="qa-row"><div class="en">My friend's name is Jake. His number is…</div><div class="pt">o nome do meu amigo é Jake. número dele:…</div></div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-hd">Key words</div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">help</div><div class="pt">ajuda</div></div>
+        <div class="kw-card"><div class="en">police</div><div class="pt">polícia</div></div>
+        <div class="kw-card"><div class="en">hospital</div><div class="pt">hospital</div></div>
+        <div class="kw-card"><div class="en">pharmacy / drugstore</div><div class="pt">farmácia</div></div>
+        <div class="kw-card"><div class="en">embassy</div><div class="pt">embaixada</div></div>
+        <div class="kw-card"><div class="en">passport (lost)</div><div class="pt">passaporte (perdido)</div></div>
+        <div class="kw-card"><div class="en">stolen</div><div class="pt">roubado</div></div>
+        <div class="kw-card"><div class="en">fever</div><div class="pt">febre</div></div>
+        <div class="kw-card"><div class="en">headache</div><div class="pt">dor de cabeça</div></div>
+        <div class="kw-card"><div class="en">stomach ache</div><div class="pt">dor de barriga</div></div>
+        <div class="kw-card"><div class="en">allergy</div><div class="pt">alergia</div></div>
+        <div class="kw-card"><div class="en">insurance</div><div class="pt">seguro</div></div>
+      </div>
+    </div>
+
+    <div class="tip"><span class="ic">★</span><div><strong>911 é polícia, ambulância e bombeiros.</strong> É grátis ligar. Em emergência médica, você liga, eles te buscam — depois o seguro se vira com a conta.</div></div>
+  </section>
+
+  <!-- BASICS (universal stuff) -->
+  <section class="spot" id="spot-basics">
+    <div class="spot-head">
+      <div class="ic">★</div>
+      <div>
+        <div class="ti">Basics — phrases &amp; time</div>
+        <div class="pt">o básico que vale em qualquer lugar</div>
+      </div>
+    </div>
+
+    <div class="vb">
+      <div class="vb-h">
+        <h3>A2 conversation phrases</h3>
+        <div class="p">frases prontas que salvam</div>
+      </div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">How's it going?</div><div class="pt">como vão as coisas?</div></div>
+        <div class="kw-card"><div class="en">What's up?</div><div class="pt">e aí?</div></div>
+        <div class="kw-card"><div class="en">Long time, no see!</div><div class="pt">há quanto tempo!</div></div>
+        <div class="kw-card"><div class="en">Nice to meet you.</div><div class="pt">prazer em conhecer.</div></div>
+        <div class="kw-card"><div class="en">No way!</div><div class="pt">não acredito!</div></div>
+        <div class="kw-card"><div class="en">That's awesome / cool!</div><div class="pt">que legal!</div></div>
+        <div class="kw-card"><div class="en">I'd love to.</div><div class="pt">eu adoraria.</div></div>
+        <div class="kw-card"><div class="en">Maybe / Probably</div><div class="pt">talvez / provavelmente</div></div>
+        <div class="kw-card"><div class="en">By the way…</div><div class="pt">a propósito…</div></div>
+        <div class="kw-card"><div class="en">Tell me about it!</div><div class="pt">me conta tudo!</div></div>
+        <div class="kw-card"><div class="en">See you soon!</div><div class="pt">até breve!</div></div>
+        <div class="kw-card"><div class="en">Take care!</div><div class="pt">se cuida!</div></div>
+        <div class="kw-card"><div class="en">Sounds great!</div><div class="pt">parece ótimo!</div></div>
+        <div class="kw-card"><div class="en">For sure.</div><div class="pt">com certeza.</div></div>
+        <div class="kw-card"><div class="en">Worth it!</div><div class="pt">vale a pena!</div></div>
+        <div class="kw-card"><div class="en">No worries!</div><div class="pt">sem stress!</div></div>
+      </div>
+    </div>
+
+    <div class="vb">
+      <div class="vb-h">
+        <h3>Time markers</h3>
+        <div class="p">marcadores de tempo</div>
+      </div>
+      <div class="tm-row"><div class="en">yesterday</div><div class="pt">ontem</div></div>
+      <div class="tm-row"><div class="en">last week / month / year</div><div class="pt">semana / mês / ano passado</div></div>
+      <div class="tm-row"><div class="en">two days ago</div><div class="pt">dois dias atrás</div></div>
+      <div class="tm-row"><div class="en">tomorrow</div><div class="pt">amanhã</div></div>
+      <div class="tm-row"><div class="en">next week / month</div><div class="pt">próxima semana / mês</div></div>
+      <div class="tm-row"><div class="en">in two days</div><div class="pt">daqui dois dias</div></div>
+      <div class="tm-row"><div class="en">tonight</div><div class="pt">esta noite</div></div>
+      <div class="tm-row"><div class="en">right now</div><div class="pt">agora mesmo</div></div>
+    </div>
+
+    <div class="vb">
+      <div class="vb-h">
+        <h3>Travel verbs</h3>
+        <div class="p">verbos que você vai usar muito</div>
+      </div>
+      <div class="kw-grid">
+        <div class="kw-card"><div class="en">to travel</div><div class="pt">viajar</div></div>
+        <div class="kw-card"><div class="en">to book</div><div class="pt">reservar</div></div>
+        <div class="kw-card"><div class="en">to fly</div><div class="pt">voar</div></div>
+        <div class="kw-card"><div class="en">to land</div><div class="pt">aterrissar</div></div>
+        <div class="kw-card"><div class="en">to stay</div><div class="pt">ficar</div></div>
+        <div class="kw-card"><div class="en">to visit</div><div class="pt">visitar</div></div>
+        <div class="kw-card"><div class="en">to spend</div><div class="pt">gastar</div></div>
+        <div class="kw-card"><div class="en">to bring</div><div class="pt">trazer</div></div>
+        <div class="kw-card"><div class="en">to leave</div><div class="pt">sair / partir</div></div>
+        <div class="kw-card"><div class="en">to meet</div><div class="pt">encontrar / conhecer</div></div>
+        <div class="kw-card"><div class="en">to try</div><div class="pt">experimentar</div></div>
+        <div class="kw-card"><div class="en">to learn</div><div class="pt">aprender</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ====== GRAMMAR ====== -->
+<div class="page" id="page-grammar">
+
+<div class="th">
+  <div class="th-top">
+    <div>Lesson 02</div>
+    <div class="r">7 pillars · quick reference</div>
+  </div>
+  <h1>The <span class="b">grammar</span>.</h1>
+</div>
+
+<div class="tb">
+
+  <div class="modstrip">
+    <div><span class="n">MOD A</span> &nbsp; <span class="l">Grammar foundations</span></div>
+    <span class="pt">★ as 7 estruturas</span>
+  </div>
+
+  <!-- 01 POSSESSIVES -->
+  <article class="gr">
+    <div class="gr-h"><span class="gr-n">01</span><span class="gr-sub">Belonging</span></div>
+    <h2>Possessives — the full guide</h2>
+    <div class="gpt">my/mine + Saxon 's</div>
+
+    <div class="sh">Adjective vs Pronoun</div>
+    <div class="rb"><strong>Adjective</strong> vem ANTES do substantivo. <strong>Pronoun</strong> fica SOZINHO.<br><em>This is <strong>my</strong> car.</em> · <em>This car is <strong>mine</strong>.</em></div>
+
+    <div class="ctab">
+      <div class="crow"><span class="pron">my</span><span class="form">→ mine · meu (sozinho)</span></div>
+      <div class="crow"><span class="pron">your</span><span class="form">→ yours · seu (sozinho)</span></div>
+      <div class="crow"><span class="pron">his</span><span class="form">→ his · dele (igual!)</span></div>
+      <div class="crow"><span class="pron">her</span><span class="form">→ hers · dela (sozinho)</span></div>
+      <div class="crow"><span class="pron">our</span><span class="form">→ ours · nosso (sozinho)</span></div>
+      <div class="crow"><span class="pron">their</span><span class="form">→ theirs · deles (sozinho)</span></div>
+    </div>
+
+    <div class="sh">Saxon 's — "do/da" em inglês</div>
+    <div class="rb"><strong>Person + 's</strong> = posse. <em>Micael<strong>'s</strong> barbershop</em> · <em>Ana Julia<strong>'s</strong> book</em><br>Plural já com S: só apóstrofo → <em>the barbers' tools</em></div>
+
+    <div class="warn"><strong>its vs it's</strong> — <strong>its</strong> sem apóstrofo = possessivo. <strong>it's</strong> com apóstrofo = "it is".</div>
+
+    <div class="pr" data-correct="2">
+      <div class="pr-q">"Whose razor is this?" — "It's <span class="gap">_____</span>."</div>
+      <div class="pr-ch"><button>my</button><button>me</button><button>mine</button></div>
+    </div>
+  </article>
+
+  <!-- 02 OBJECT PRONOUNS -->
+  <article class="gr">
+    <div class="gr-h"><span class="gr-n">02</span><span class="gr-sub">Receiving the action</span></div>
+    <h2>Object pronouns</h2>
+    <div class="gpt">me, you, him, her, us, them</div>
+
+    <div class="rb"><strong>Subject</strong> faz a ação (antes do verbo). <strong>Object</strong> recebe (depois do verbo).<br><em>I love her.</em> — <strong>I</strong> faz, <strong>her</strong> recebe.</div>
+
+    <div class="split">
+      <div class="c">
+        <div class="ch s">Subject</div>
+        <ul><li><strong>I</strong> work.</li><li><strong>You</strong> study.</li><li><strong>He</strong> cuts hair.</li><li><strong>She</strong> travels.</li><li><strong>We</strong> talk.</li><li><strong>They</strong> visit.</li></ul>
+      </div>
+      <div class="c">
+        <div class="ch o">Object</div>
+        <ul><li>Call <strong>me</strong>.</li><li>I see <strong>you</strong>.</li><li>I know <strong>him</strong>.</li><li>I love <strong>her</strong>.</li><li>Help <strong>us</strong>.</li><li>I trust <strong>them</strong>.</li></ul>
+      </div>
+    </div>
+
+    <ul class="ex">
+      <li>Can you help <strong>us</strong>? We're lost.<span class="ptl">pode nos ajudar?</span></li>
+      <li>Tell <strong>her</strong> hi from <strong>me</strong>.<span class="ptl">manda um oi pra ela da minha parte</span></li>
+    </ul>
+
+    <div class="pr" data-correct="1">
+      <div class="pr-q">Can you help <span class="gap">_____</span>? I'm lost!</div>
+      <div class="pr-ch"><button>I</button><button>me</button><button>my</button></div>
+    </div>
+  </article>
+
+  <!-- 03 PAST SIMPLE -->
+  <article class="gr">
+    <div class="gr-h"><span class="gr-n">03</span><span class="gr-sub">What happened</span></div>
+    <h2>Past simple</h2>
+    <div class="gpt">o que já passou — yesterday, last week, ago</div>
+
+    <div class="sh">Regulares: +ed</div>
+    <div class="rb"><em>work → worked · play → played · open → opened · cook → cooked</em></div>
+
+    <div class="sh">18 irregulares pra decorar</div>
+    <div class="vg">
+      <div class="vc"><span class="b">go → went</span><span class="p">ir</span></div>
+      <div class="vc"><span class="b">have → had</span><span class="p">ter</span></div>
+      <div class="vc"><span class="b">do → did</span><span class="p">fazer</span></div>
+      <div class="vc"><span class="b">see → saw</span><span class="p">ver</span></div>
+      <div class="vc"><span class="b">eat → ate</span><span class="p">comer</span></div>
+      <div class="vc"><span class="b">drink → drank</span><span class="p">beber</span></div>
+      <div class="vc"><span class="b">buy → bought</span><span class="p">comprar</span></div>
+      <div class="vc"><span class="b">say → said</span><span class="p">dizer</span></div>
+      <div class="vc"><span class="b">take → took</span><span class="p">pegar</span></div>
+      <div class="vc"><span class="b">come → came</span><span class="p">vir</span></div>
+      <div class="vc"><span class="b">give → gave</span><span class="p">dar</span></div>
+      <div class="vc"><span class="b">get → got</span><span class="p">conseguir</span></div>
+      <div class="vc"><span class="b">make → made</span><span class="p">fazer</span></div>
+      <div class="vc"><span class="b">know → knew</span><span class="p">saber</span></div>
+      <div class="vc"><span class="b">think → thought</span><span class="p">pensar</span></div>
+      <div class="vc"><span class="b">find → found</span><span class="p">achar</span></div>
+      <div class="vc"><span class="b">leave → left</span><span class="p">sair</span></div>
+      <div class="vc"><span class="b">tell → told</span><span class="p">contar</span></div>
+    </div>
+
+    <div class="sh">Negativa &amp; pergunta — sempre com DID + verbo base</div>
+    <div class="rb bl"><em>I <strong>didn't go</strong>.</em> (NÃO "didn't went")<br><em><strong>Did</strong> you <strong>go</strong>?</em> · <em>What <strong>did</strong> you <strong>do</strong>?</em></div>
+
+    <div class="pr" data-correct="2">
+      <div class="pr-q">Yesterday I <span class="gap">_____</span> to the beach.</div>
+      <div class="pr-ch"><button>go</button><button>goed</button><button>went</button></div>
+    </div>
+  </article>
+
+  <!-- 04 GOING TO -->
+  <article class="gr">
+    <div class="gr-h"><span class="gr-n">04</span><span class="gr-sub">Planned future</span></div>
+    <h2>Going to</h2>
+    <div class="gpt">planos que você já decidiu</div>
+
+    <div class="rb"><strong>am/is/are + going to + verbo base</strong><br><em>I'<strong>m going to</strong> travel.</em> · <em>She <strong>is going to</strong> visit Disney.</em></div>
+
+    <ul class="ex">
+      <li>Tomorrow I'<strong>m going to</strong> buy tickets.<span class="ptl">já decidi — vou comprar amanhã</span></li>
+      <li>Look at the clouds — it'<strong>s going to</strong> rain.<span class="ptl">previsão pelo que vejo</span></li>
+      <li><strong>Are</strong> you <strong>going to</strong> come?<span class="ptl">você vai vir?</span></li>
+    </ul>
+
+    <div class="pr" data-correct="2">
+      <div class="pr-q">Look at the clouds — it's going to <span class="gap">_____</span>.</div>
+      <div class="pr-ch"><button>rains</button><button>rained</button><button>rain</button></div>
+    </div>
+  </article>
+
+  <!-- 05 PRESENT CONTINUOUS -->
+  <article class="gr">
+    <div class="gr-h"><span class="gr-n">05</span><span class="gr-sub">Right now</span></div>
+    <h2>Present continuous</h2>
+    <div class="gpt">am/is/are + verbo-ING — agora ou arranjos futuros</div>
+
+    <div class="rb"><em>I <strong>am working</strong>.</em> · <em>She <strong>is cutting</strong> hair.</em> · <em>We <strong>are flying</strong> on Tuesday.</em></div>
+
+    <div class="sh">Spelling -ing</div>
+    <div class="rb bl"><strong>Geral:</strong> work → working<br><strong>Termina em -e:</strong> tira o E → make → making<br><strong>Consoante+vogal+consoante:</strong> dobra → cut → cu<strong>tt</strong>ing</div>
+
+    <div class="warn"><strong>Going to vs Present Continuous (futuro):</strong> "I'm going to fly" (decidi) ≈ "I'm flying" (passagem comprada). No A2, usa o que sair primeiro.</div>
+
+    <div class="pr" data-correct="2">
+      <div class="pr-q">Right now I <span class="gap">_____</span> a client.</div>
+      <div class="pr-ch"><button>cut</button><button>cuts</button><button>am cutting</button></div>
+    </div>
+  </article>
+
+  <!-- 06 COMPARATIVES -->
+  <article class="gr">
+    <div class="gr-h"><span class="gr-n">06</span><span class="gr-sub">Bigger, the best</span></div>
+    <h2>Comparatives &amp; superlatives</h2>
+    <div class="gpt">comparar duas coisas ou dizer "o melhor"</div>
+
+    <div class="rb"><strong>Short (1 sílaba):</strong> +er / +est → big → bigger → the biggest<br><strong>Long (2+ sílabas):</strong> more / the most → expensive → more expensive → the most expensive</div>
+
+    <div class="sh">Irregulares</div>
+    <div class="ctab">
+      <div class="crow"><span class="pron">good</span><span class="form">→ better → the best</span></div>
+      <div class="crow"><span class="pron">bad</span><span class="form">→ worse → the worst</span></div>
+      <div class="crow"><span class="pron">far</span><span class="form">→ farther → the farthest</span></div>
+      <div class="crow"><span class="pron">much/many</span><span class="form">→ more → the most</span></div>
+    </div>
+
+    <ul class="ex">
+      <li>Jake's shop is <strong>bigger than</strong> mine.<span class="ptl">a barbearia dele é maior que a minha</span></li>
+      <li>Orlando is <strong>hotter than</strong> São Paulo in September.<span class="ptl">Orlando é mais quente que SP em setembro</span></li>
+      <li>Magic Kingdom is <strong>the most famous</strong> Disney park.<span class="ptl">o parque Disney mais famoso</span></li>
+    </ul>
+
+    <div class="pr" data-correct="1">
+      <div class="pr-q">São Paulo is <span class="gap">_____</span> Orlando.</div>
+      <div class="pr-ch"><button>big than</button><button>bigger than</button><button>more big than</button></div>
+    </div>
+  </article>
+
+  <!-- 07 SOME/ANY -->
+  <article class="gr">
+    <div class="gr-h"><span class="gr-n">07</span><span class="gr-sub">Quantity</span></div>
+    <h2>Some · any · much · many</h2>
+    <div class="gpt">quantidade no A2</div>
+
+    <div class="rb"><strong>Countable</strong> (1, 2, 3…): books, tickets, friends<br><strong>Uncountable</strong> (não conta): money, time, water, food</div>
+
+    <div class="split">
+      <div class="c">
+        <div class="ch s">SOME (+)</div>
+        <ul><li>Afirmativas</li><li>"I have <strong>some</strong> cash."</li><li>"There are <strong>some</strong> tips."</li></ul>
+      </div>
+      <div class="c">
+        <div class="ch o">ANY (- ?)</div>
+        <ul><li>Negativas + perguntas</li><li>"I don't have <strong>any</strong> cash."</li><li>"Do you have <strong>any</strong> tips?"</li></ul>
+      </div>
+    </div>
+
+    <div class="rb bl"><strong>MUCH</strong> + incontável: How <strong>much</strong> money? How <strong>much</strong> time?<br><strong>MANY</strong> + contável plural: How <strong>many</strong> tickets? How <strong>many</strong> days?</div>
+
+    <div class="rb ol"><strong>A LOT OF</strong> serve pra tudo. Em dúvida, usa isso. Sempre funciona.</div>
+
+    <div class="pr" data-correct="1">
+      <div class="pr-q">I don't have <span class="gap">_____</span> dollars yet.</div>
+      <div class="pr-ch"><button>some</button><button>any</button><button>much</button></div>
+    </div>
+  </article>
+
+</div>
+</div>
+
+<!-- ====== TALK ====== -->
+<div class="page" id="page-talk">
+
+<div class="th">
+  <div class="th-top">
+    <div>The Conversations</div>
+    <div class="r">6 scenes · real A2</div>
+  </div>
+  <h1>Talk it <span class="b">out</span>.</h1>
+</div>
+
+<div class="tb">
+
+  <p class="bd">Seis cenas. Lê cada uma duas vezes — primeiro como Micael, depois como a outra voz. Falar em voz alta é o que faz fixar.</p>
+
+  <div class="scene-nav" id="sceneNav">
+    <button data-scene="s1" class="act"><span class="n">01</span> Jake call</button>
+    <button data-scene="s2"><span class="n">02</span> Immigration</button>
+    <button data-scene="s3"><span class="n">03</span> Uber</button>
+    <button data-scene="s4"><span class="n">04</span> Hotel</button>
+    <button data-scene="s5"><span class="n">05</span> Diner</button>
+    <button data-scene="s6"><span class="n">06</span> Magic Kingdom</button>
+  </div>
+
+  <!-- SCENE 01 — JAKE -->
+  <article class="scene act" id="s1">
+    <div class="scene-strap"><div class="sn">Scene 01</div><div class="sp">Video call with Jake<span class="lc">SP ↔ Orlando · 20:00</span></div></div>
+    <div class="scene-set">Friday night, a week before September. Jake is in his Orlando shop, finishing the last client.</div>
+    <div class="chat">
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Hey Micael! What's up, man? Long time!</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Jake!! Hey! I'm good. How are <strong>you</strong>?</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">I'm great! I'<strong>m</strong> just finishing a client. How was <strong>your</strong> week?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Crazy! I <strong>cut</strong> almost 30 clients this week.</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Thirty?! Is the barbershop <strong>yours</strong>?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Yes, it's <strong>mine</strong>! I <strong>opened</strong> Micael Barber two years ago.</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">No way! My shop is on Mills Avenue. 4 chairs, 3 barbers.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub"><strong>Mine</strong> has 2 chairs. <strong>Yours</strong> is bigger than <strong>mine</strong>! 😅</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Hahaha, size isn't everything! Are you ready for Orlando?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Almost! Tomorrow I'<strong>m going to</strong> buy <strong>my</strong> plane tickets.</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Awesome! What <strong>are</strong> you <strong>going to</strong> do here?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">A lot! Disney, Universal. I'<strong>m going to</strong> visit Magic Kingdom with <strong>my</strong> girlfriend.</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">With Ana Julia?! Tell <strong>her</strong> hi from me!</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">I will! She'<strong>s going to</strong> love it. It's <strong>her</strong> first time in the US too.</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Listen — you have to visit <strong>my</strong> shop. Come meet the team.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">I'd love to! That'<strong>s</strong> <strong>the best</strong> idea!</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">When are you arriving?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">September 5th. We'<strong>re staying</strong> at the Rosen Inn for 14 days.</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Perfect — that hotel is close to <strong>me</strong>! What <strong>did</strong> you <strong>do</strong> last weekend?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">I <strong>went</strong> to the beach with Ana Julia. We <strong>had</strong> lunch by the ocean.</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">I <strong>went</strong> to a Brazilian restaurant with <strong>my</strong> brother. Food <strong>was</strong> amazing.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Our Brazilian food is <strong>better than</strong> the American version, right? 😄</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Maybe! But our burgers <strong>are</strong> <strong>the best</strong>! You'll see.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub"><strong>Do</strong> you have <strong>any</strong> tips for me before I come?</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">Bring <strong>some</strong> sunscreen. And don't bring too <strong>much</strong> cash — use cards.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">How <strong>much</strong> should I tip at restaurants?</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">15 to 20 percent. Don't be shy!</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Got it! See you in September, brother! 🌴</div></div></div>
+      <div class="msg"><div class="av">J</div><div class="msg-bd"><span class="wh">Jake</span><div class="bub">See <strong>you</strong> soon! Take care!</div></div></div>
+    </div>
+    <div class="scene-foot">
+      <div class="scene-key"><span>long time, no see</span><span>what's up</span><span>no way</span><span>I'd love to</span><span>tell her hi</span><span>see you soon</span><span>take care</span></div>
+      <div class="scene-tip"><span class="ic">★</span><div><strong>Tip:</strong> Note como Jake e você trocam entre passado, presente e futuro naturalmente. É assim que inglês real flui.</div></div>
+    </div>
+  </article>
+
+  <!-- SCENE 02 — IMMIGRATION -->
+  <article class="scene" id="s2">
+    <div class="scene-strap"><div class="sn">Scene 02</div><div class="sp">Immigration<span class="lc">MCO airport · arrival</span></div></div>
+    <div class="scene-set">September 5th, late afternoon. Você na frente do oficial CBP. Passaporte na mão, leve jet lag.</div>
+    <div class="chat">
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">Good afternoon. <strong>Passport</strong>, please.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Good afternoon. Here <strong>it is</strong>.</div></div></div>
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">What's the purpose of <strong>your</strong> visit?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Tourism. I'<strong>m going to</strong> visit Disney with <strong>my</strong> girlfriend.</div></div></div>
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">First time in the United States?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Yes, <strong>my</strong> first time.</div></div></div>
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">How long <strong>are</strong> you <strong>going to</strong> stay?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Fourteen days. We'<strong>re leaving</strong> on September 19th.</div></div></div>
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">Where <strong>are</strong> you <strong>staying</strong>?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">At the Rosen Inn, on International Drive.</div></div></div>
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">Do you have <strong>any</strong> friends or family here?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">One friend — Jake. He's a barber like <strong>me</strong>.</div></div></div>
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">What's <strong>your</strong> job?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">I'<strong>m</strong> a barber. I have <strong>my</strong> own shop in São Paulo.</div></div></div>
+      <div class="msg"><div class="av">O</div><div class="msg-bd"><span class="wh">Officer</span><div class="bub">Look at the camera. Fingers on the scanner. … Welcome to the United States.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Thank you very <strong>much</strong>!</div></div></div>
+    </div>
+    <div class="scene-foot">
+      <div class="scene-key"><span>purpose of your visit</span><span>tourism</span><span>how long</span><span>where are you staying</span><span>welcome to</span></div>
+      <div class="scene-tip"><span class="ic">★</span><div><strong>Sempre 4 perguntas:</strong> por quê, quanto tempo, onde, e às vezes quanto de grana. Curto. Direto. Não invente história.</div></div>
+    </div>
+  </article>
+
+  <!-- SCENE 03 — UBER CARLOS -->
+  <article class="scene" id="s3">
+    <div class="scene-strap"><div class="sn">Scene 03</div><div class="sp">Uber with Carlos<span class="lc">MCO → Rosen Inn · 30 min</span></div></div>
+    <div class="scene-set">O Uber chega. Carlos, brasileiro, vê a tag de BR na mala e sorri.</div>
+    <div class="chat">
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">Hey! Micael? Brazilian? I saw <strong>your</strong> bag!</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Hahaha yes! Are <strong>you</strong> Brazilian too?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">From BH! I <strong>moved</strong> here in 2019. How was <strong>your</strong> flight?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Long! Eight hours. The food <strong>was</strong> better than I <strong>thought</strong>.</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">Where are you from?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">São Paulo. I'<strong>m</strong> a barber. I have <strong>my</strong> own shop.</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">How long <strong>are</strong> you <strong>staying</strong>?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Two weeks. We'<strong>re going to</strong> visit Disney, Universal…</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">Magic Kingdom is <strong>the most famous</strong>, but Animal Kingdom is <strong>my</strong> favorite. Less crowded.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">I <strong>didn't know</strong> that! And Universal?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">Universal has <strong>the best</strong> rides for adults. Get the Express Pass — <strong>more expensive</strong>, but worth it.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">How <strong>much</strong> is the Express Pass?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">100 to 200 dollars per person. Saves 4 hours of waiting.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub"><strong>Do</strong> you have <strong>any</strong> tips for restaurants?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">"Boteco Brazilian" on Sand Lake Road. <strong>My</strong> wife and I <strong>went</strong> there last weekend.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Saving it on <strong>my</strong> phone!</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">Orlando is <strong>hotter than</strong> São Paulo. Bring water everywhere. And tip the drivers — it helps <strong>us</strong> a lot.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">For sure! We'<strong>re arriving</strong>?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Carlos</span><div class="bub">Yes! Rosen Inn on the right. Welcome to Orlando!</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Thanks, Carlos! Take care!</div></div></div>
+    </div>
+    <div class="scene-foot">
+      <div class="scene-key"><span>where are you from</span><span>worth it</span><span>any tips</span><span>for sure</span></div>
+      <div class="scene-tip"><span class="ic">★</span><div><strong>Tip o motorista.</strong> Carlos não tá brincando. 15–20% direto no app depois da corrida.</div></div>
+    </div>
+  </article>
+
+  <!-- SCENE 04 — HOTEL -->
+  <article class="scene" id="s4">
+    <div class="scene-strap"><div class="sn">Scene 04</div><div class="sp">Rosen Inn — Check-in<span class="lc">International Drive · 18:30</span></div></div>
+    <div class="scene-set">Lobby do hotel. Sarah na recepção. Você coloca o passaporte no balcão.</div>
+    <div class="chat">
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">Hi! Welcome to the Rosen Inn. How can I help <strong>you</strong>?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Hi! Check-in, please. <strong>My</strong> name is Micael Silva.</div></div></div>
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">Let me find <strong>your</strong> reservation. … Silva, two guests, 14 nights — <strong>yours</strong>?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Yes, that's <strong>mine</strong>.</div></div></div>
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">Can I see <strong>your</strong> passport and a credit card for the deposit?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Sure. Here <strong>they are</strong>. How <strong>much</strong> is the deposit?</div></div></div>
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">100 dollars — released at check-out. <strong>Any</strong> questions?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">What time is breakfast?</div></div></div>
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">7 to 10 AM, included! Pool open till 11 PM. Shuttle to Universal every 30 minutes.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">And the wifi?</div></div></div>
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">Free. Network "Rosen-Guest". Password on <strong>your</strong> key card.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Is the room ready?</div></div></div>
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">Yes! Room 412 — fourth floor. <strong>Your</strong> view is <strong>the best</strong> in the building.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Tomorrow we'<strong>re going to</strong> Disney — what's the <strong>fastest</strong> way?</div></div></div>
+      <div class="msg"><div class="av">S</div><div class="msg-bd"><span class="wh">Sarah</span><div class="bub">Uber is <strong>faster than</strong> the bus, 25 minutes. Bus is much <strong>cheaper</strong>.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Thanks <strong>so much</strong>! Have a good night!</div></div></div>
+    </div>
+    <div class="scene-foot">
+      <div class="scene-key"><span>how can I help you</span><span>any questions</span><span>have a good night</span></div>
+      <div class="scene-tip"><span class="ic">★</span><div><strong>Caução não é cobrança.</strong> Some sozinho em 2-7 dias. Tranquilo.</div></div>
+    </div>
+  </article>
+
+  <!-- SCENE 05 — DINER -->
+  <article class="scene" id="s5">
+    <div class="scene-strap"><div class="sn">Scene 05</div><div class="sp">Sunshine Diner — Breakfast<span class="lc">Day 3 · 09:15</span></div></div>
+    <div class="scene-set">Diner clássico, banquinhos vermelhos, cheiro de pancake. Dolores chega com a cafeteira.</div>
+    <div class="chat">
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">Good morning, sweetie! Coffee?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Yes, please. Two coffees.</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">Need <strong>any</strong> time with the menu?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Just a minute. What's <strong>the most popular</strong> breakfast?</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">The "Sunshine Stack" — three pancakes, two eggs, bacon. <strong>The biggest</strong> on the menu.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">I'll have <strong>that</strong>, please.</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">How do you want <strong>your</strong> eggs?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Scrambled, please. And <strong>some</strong> orange juice.</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">Small, medium, or large?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Medium, please. And for <strong>her</strong> — French toast, no powdered sugar.</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">Anything else?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">That's all. Thanks!</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub" style="font-style:italic">(20 minutes later)</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">How <strong>was</strong> everything?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Delicious! <strong>The best</strong> breakfast I <strong>had</strong> this trip.</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">Here's <strong>your</strong> check.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub"><strong>Do</strong> you take cards?</div></div></div>
+      <div class="msg"><div class="av">D</div><div class="msg-bd"><span class="wh">Dolores</span><div class="bub">Of course! You can add the tip on the card too. Y'all come back now!</div></div></div>
+    </div>
+    <div class="scene-foot">
+      <div class="scene-key"><span>need any time</span><span>anything else</span><span>that's all</span><span>here's your check</span><span>y'all come back</span></div>
+      <div class="scene-tip"><span class="ic">★</span><div><strong>How do you want your eggs?</strong> Decora 3 respostas: scrambled, sunny-side up, over-easy. Vão perguntar sempre.</div></div>
+    </div>
+  </article>
+
+  <!-- SCENE 06 — MAGIC KINGDOM -->
+  <article class="scene" id="s6">
+    <div class="scene-strap"><div class="sn">Scene 06</div><div class="sp">Magic Kingdom — Space Mountain<span class="lc">Day 5 · 14:00</span></div></div>
+    <div class="scene-set">Fila grande no Space Mountain. Chloe (uniforme azul, crachá "Ohio") escaneia ingressos.</div>
+    <div class="chat">
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">Welcome to Space Mountain! Tickets, please!</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Hi! Here <strong>they are</strong>. Two adults.</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">First time on <strong>this</strong> ride?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Yes! Is it scary?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">It's <strong>faster than</strong> it looks — and in the dark. <strong>The most exciting</strong> part is the first drop.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">How long is the line?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">About 40 minutes. <strong>Much shorter</strong> than yesterday — yesterday <strong>was</strong> 90.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Lucky us! <strong>Any</strong> tips?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">Phone and glasses deep in <strong>your</strong> pockets. Hands inside.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Where are you from, Chloe?</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">Ohio! And <strong>you</strong>?</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">São Paulo, Brazil. <strong>Our</strong> first time at Disney!</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">No way! <strong>You're going to</strong> love <strong>it</strong>. The fireworks are at 9 PM. <strong>The best</strong> moment of the day.</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Thank you <strong>so much</strong>!</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub">Have a magical day!</div></div></div>
+      <div class="msg"><div class="av">C</div><div class="msg-bd"><span class="wh">Chloe</span><div class="bub" style="font-style:italic">(after the ride)</div></div></div>
+      <div class="msg right"><div class="av you">M</div><div class="msg-bd"><span class="wh">Micael</span><div class="bub">Chloe! That <strong>was</strong> <strong>the best</strong> ride of <strong>my</strong> life!</div></div></div>
+    </div>
+    <div class="scene-foot">
+      <div class="scene-key"><span>first time on this ride</span><span>any tips</span><span>have a magical day</span></div>
+      <div class="scene-tip"><span class="ic">★</span><div><strong>Cast Members adoram conversa.</strong> Pergunta de onde são, fala que é a primeira vez. A experiência fica 10× melhor.</div></div>
+    </div>
+  </article>
+
+</div>
+</div>
+
+<!-- ====== PRACTICE ====== -->
+<div class="page" id="page-practice">
+
+<div class="th">
+  <div class="th-top">
+    <div>Practice</div>
+    <div class="r">cards + quiz</div>
+  </div>
+  <h1>Burn it <span class="b">in</span>.</h1>
+</div>
+
+<div class="tb">
+
+  <p class="bd">Antes de dormir, antes de pegar o avião, no Uber. Dois minutos por dia bate duas horas no domingo.</p>
+
+  <section style="margin-bottom:32px">
+    <div class="lbl">A · Flashcards</div>
+    <h2 class="bt">A2 <span class="b">flashcards</span>.</h2>
+
+    <div class="fc-controls">
+      <button class="fc-btn" id="prevCard">←</button>
+      <span class="fc-count" id="counter">1 / 15</span>
+      <button class="fc-btn" id="nextCard">→</button>
+    </div>
+    <div class="fc-cont">
+      <div class="fc" id="flashcard">
+        <div class="fc-face fc-front">
+          <span class="lbl">🇺🇸 English</span>
+          <div class="fc-word" id="cardFront">Loading…</div>
+          <div class="fc-ex" id="cardExample"></div>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="lbl">🇧🇷 Português</span>
+          <div class="fc-word" id="cardBack">Loading…</div>
+        </div>
+      </div>
+    </div>
+    <p class="fc-hint">↑ Tap pra virar · swipe pra próximo</p>
+  </section>
+
+  <hr class="div">
+
+  <section>
+    <div class="lbl">B · Quiz</div>
+    <h2 class="bt">Are you <span class="b">ready</span>?</h2>
+    <p class="bd">15 questions. Tudo da Lesson 02. Sem julgamento — só aprendizado.</p>
+
+    <div class="qz">
+      <div id="quizContent">
+        <div class="qz-prog">
+          <div class="qz-bar"><div class="qz-fill" id="progressFill"></div></div>
+          <span class="qz-pt" id="progressText">1 / 15</span>
+        </div>
+        <span class="qz-topic" id="topic">Topic</span>
+        <div class="qz-q" id="question">Loading…</div>
+        <div class="qz-qpt" id="questionPt"></div>
+        <div class="qz-opts" id="options"></div>
+        <div class="qz-fb" id="feedback"></div>
+        <div class="qz-act"><button class="btn" id="nextBtn" disabled>Next →</button></div>
+      </div>
+      <div class="qz-res" id="quizResult">
+        <div class="qz-ring">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle class="track" cx="80" cy="80" r="70"/>
+            <circle class="meter" cx="80" cy="80" r="70" id="ringMeter"/>
+          </svg>
+          <div class="ctr"><div class="num" id="scoreNum">0</div><div class="of">out of 15</div></div>
+        </div>
+        <div class="qz-msg" id="scoreMsg"></div>
+        <button class="btn" onclick="restartQuiz()">Try again ↺</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <p class="closing-q">"The best way to predict <span class="am">the future</span> is to create it."</p>
+    <p class="closing-a">— Peter Drucker</p>
+    <div class="closing-meta">
+      <div><div class="l">Student</div><div class="v">Micael, the barber</div></div>
+      <div><div class="l">Destination</div><div class="v">Orlando, FL</div></div>
+      <div><div class="l">Departure</div><div class="v">September 2026</div></div>
+      <div><div class="l">Issue</div><div class="v">№02 · Building Up</div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ====== BOTTOM NAV ====== -->
+<nav class="bnav">
+  <button class="bnav-btn act" data-page="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H10v7H5a1 1 0 0 1-1-1V11z"/></svg><span>Home</span></button>
+  <button class="bnav-btn" data-page="vocab"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z M3 12l9 4 9-4 M3 17l9 4 9-4"/></svg><span>Guide</span></button>
+  <button class="bnav-btn" data-page="grammar"><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4V4zM20 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8V4z"/></svg><span>Grammar</span></button>
+  <button class="bnav-btn" data-page="talk"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12.5 6.7L3 20l1.4-5A8 8 0 1 1 21 12z"/></svg><span>Talk</span></button>
+  <button class="bnav-btn" data-page="practice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg><span>Practice</span></button>
+</nav>
+
+<script>
+/* ============ TAB SWITCHING ============ */
+const pages = document.querySelectorAll('.page');
+const navBtns = document.querySelectorAll('.bnav-btn');
+function goTo(target){
+  pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + target));
+  navBtns.forEach(b => b.classList.toggle('act', b.dataset.page === target));
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+navBtns.forEach(btn => btn.addEventListener('click', () => goTo(btn.dataset.page)));
+
+/* Home quick-jump cards */
+document.querySelectorAll('.jump button').forEach(b => {
+  b.addEventListener('click', () => goTo(b.dataset.go));
+});
+
+/* ============ SPOT NAV (vocab) ============ */
+const spotBtns = document.querySelectorAll('#spotNav button');
+const spotIds = ['airport','uber','hotel','diner','parks','shop','emergency','basics'];
+spotBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.spot;
+    spotIds.forEach(id => {
+      const el = document.getElementById('spot-'+id);
+      if (el) el.classList.toggle('act', id === target);
+    });
+    spotBtns.forEach(b => b.classList.toggle('act', b === btn));
+    // scroll the nav to keep the active button visible
+    btn.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  });
+});
+
+/* ============ SCENE NAV ============ */
+const sceneBtns = document.querySelectorAll('#sceneNav button');
+const sceneIds = ['s1','s2','s3','s4','s5','s6'];
+sceneBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.scene;
+    sceneIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('act', id === target);
+    });
+    sceneBtns.forEach(b => b.classList.toggle('act', b === btn));
+    btn.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  });
+});
+
+/* ============ FLASHCARDS ============ */
+const flashcards = [
+  { en: "This is mine.", pt: "Isto é meu.", example: "Mine = pronome possessivo (sozinho)." },
+  { en: "That's her book.", pt: "Esse é o livro dela.", example: "Her + substantivo = adjetivo." },
+  { en: "Micael's barbershop", pt: "A barbearia do Micael", example: "Saxon 's = posse do nome." },
+  { en: "Call me later.", pt: "Me liga depois.", example: "Me = depois do verbo." },
+  { en: "I went to the beach.", pt: "Fui à praia.", example: "Go → went (irregular)." },
+  { en: "She had a great day.", pt: "Ela teve um ótimo dia.", example: "Have → had." },
+  { en: "I'm going to Orlando.", pt: "Vou para Orlando.", example: "Going to = plano." },
+  { en: "Are you going to come?", pt: "Você vai vir?", example: "Are invertido." },
+  { en: "I'm working right now.", pt: "Estou trabalhando agora.", example: "Present continuous." },
+  { en: "Bigger than mine", pt: "Maior que o meu", example: "Short adj + ER + than." },
+  { en: "The best in town", pt: "O melhor da cidade", example: "Good → best." },
+  { en: "More expensive than", pt: "Mais caro que", example: "Long adj → MORE." },
+  { en: "How much is it?", pt: "Quanto custa?", example: "Much = incontável." },
+  { en: "How many tickets?", pt: "Quantos ingressos?", example: "Many = contável." },
+  { en: "I don't have any cash.", pt: "Não tenho dinheiro nenhum.", example: "Negativa → ANY." }
+];
+
+let currentCard = 0;
+const cardFront = document.getElementById('cardFront');
+const cardBack = document.getElementById('cardBack');
+const cardExample = document.getElementById('cardExample');
+const counter = document.getElementById('counter');
+const flashcardEl = document.getElementById('flashcard');
+
+function renderCard() {
+  const c = flashcards[currentCard];
+  cardFront.textContent = c.en;
+  cardBack.textContent = c.pt;
+  cardExample.textContent = c.example ? '"' + c.example + '"' : '';
+  counter.textContent = (currentCard + 1) + ' / ' + flashcards.length;
+  flashcardEl.classList.remove('flipped');
+}
+
+flashcardEl.addEventListener('click', () => flashcardEl.classList.toggle('flipped'));
+document.getElementById('prevCard').addEventListener('click', e => { e.stopPropagation(); currentCard = (currentCard - 1 + flashcards.length) % flashcards.length; renderCard(); });
+document.getElementById('nextCard').addEventListener('click', e => { e.stopPropagation(); currentCard = (currentCard + 1) % flashcards.length; renderCard(); });
+
+let touchStartX = 0, swiped = false;
+flashcardEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; swiped = false; }, {passive:true});
+flashcardEl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(dx) > 60) {
+    swiped = true;
+    if (dx < 0) currentCard = (currentCard + 1) % flashcards.length;
+    else currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+    renderCard();
+  }
+});
+flashcardEl.addEventListener('click', e => { if (swiped) { swiped = false; flashcardEl.classList.remove('flipped'); } }, true);
+
+renderCard();
+
+/* ============ QUIZ ============ */
+const quizQuestions = [
+  { topic: "Possessive Pronouns", q: "'Is this your razor?' — 'Yes, it's _____.'", pt: "Pronome possessivo (sozinho)", options: ["my", "me", "mine"], correct: 2, explain: "Sem substantivo depois → mine." },
+  { topic: "Saxon Genitive", q: "The shop belongs to Micael. → It's _____ shop.", pt: "Apóstrofo + s", options: ["Micael", "Micaels", "Micael's"], correct: 2, explain: "Pessoa + 's = posse." },
+  { topic: "Possessive Pronouns", q: "That book belongs to my mom. → It's _____.", pt: "Hers = dela (sozinho)", options: ["her", "hers", "she"], correct: 1, explain: "Sem substantivo depois → HERS." },
+  { topic: "Object Pronouns", q: "Ana Julia is nice. I love _____.", pt: "Pronome objeto", options: ["she", "her", "hers"], correct: 1, explain: "Depois do verbo → HER." },
+  { topic: "Object Pronouns", q: "Can you help _____? I'm lost in Orlando!", pt: "Me = depois do verbo", options: ["I", "me", "my"], correct: 1, explain: "Depois do verbo → ME." },
+  { topic: "Past Simple", q: "Yesterday I _____ to the beach.", pt: "Go → went", options: ["go", "goed", "went"], correct: 2, explain: "GO é irregular → WENT." },
+  { topic: "Past Simple", q: "She _____ come to work yesterday.", pt: "Negativa no passado", options: ["don't", "didn't", "not"], correct: 1, explain: "Negativa → DIDN'T + verbo base." },
+  { topic: "Past Simple", q: "What _____ you do last weekend?", pt: "Pergunta no passado", options: ["was", "do", "did"], correct: 2, explain: "Pergunta → DID + sujeito + verbo." },
+  { topic: "Going to", q: "Next week I _____ going to fly to Orlando.", pt: "Verbo TO BE com going to", options: ["am", "is", "are"], correct: 0, explain: "I → AM." },
+  { topic: "Going to", q: "Look at the clouds — it's going to _____.", pt: "Verbo base depois de going to", options: ["rains", "rained", "rain"], correct: 2, explain: "Going to + VERBO BASE." },
+  { topic: "Present Continuous", q: "Right now I _____ a client.", pt: "Agora → continuous", options: ["cut", "cuts", "am cutting"], correct: 2, explain: "RIGHT NOW → am cutting." },
+  { topic: "Comparatives", q: "São Paulo is _____ Orlando.", pt: "Comparativo de big", options: ["big than", "bigger than", "more big than"], correct: 1, explain: "BIG → BIGGER + than." },
+  { topic: "Superlatives", q: "Ana Julia is _____ girlfriend in the world!", pt: "Good = irregular", options: ["the best", "the goodest", "more good"], correct: 0, explain: "GOOD → BETTER → THE BEST." },
+  { topic: "Quantifiers", q: "I don't have _____ dollars yet.", pt: "Negativa → ANY", options: ["some", "any", "much"], correct: 1, explain: "Negativa + contável → ANY." },
+  { topic: "Quantifiers", q: "How _____ does the ticket cost?", pt: "Preço → much", options: ["many", "any", "much"], correct: 2, explain: "Dinheiro = incontável → MUCH." }
+];
+
+let currentQ = 0, score = 0, answered = false;
+const questionEl = document.getElementById('question');
+const questionPtEl = document.getElementById('questionPt');
+const topicEl = document.getElementById('topic');
+const optionsEl = document.getElementById('options');
+const feedbackEl = document.getElementById('feedback');
+const nextBtn = document.getElementById('nextBtn');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const quizContent = document.getElementById('quizContent');
+const quizResult = document.getElementById('quizResult');
+
+function renderQuestion() {
+  answered = false;
+  const q = quizQuestions[currentQ];
+  topicEl.textContent = q.topic;
+  questionEl.textContent = q.q;
+  questionPtEl.textContent = q.pt;
+  optionsEl.innerHTML = '';
+  feedbackEl.classList.remove('show', 'ok', 'no');
+  nextBtn.disabled = true;
+  nextBtn.textContent = currentQ === quizQuestions.length - 1 ? 'See result →' : 'Next →';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'qz-opt';
+    btn.innerHTML = '<span class="ltr">'+letters[i]+'</span><span>'+opt+'</span>';
+    btn.addEventListener('click', () => selectOption(i, btn));
+    optionsEl.appendChild(btn);
+  });
+  progressFill.style.width = (currentQ / quizQuestions.length * 100) + '%';
+  progressText.textContent = (currentQ + 1) + ' / ' + quizQuestions.length;
+}
+function selectOption(index, btn){
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[currentQ];
+  optionsEl.querySelectorAll('.qz-opt').forEach((opt,i) => {
+    opt.disabled = true;
+    if (i === q.correct) opt.classList.add('ok');
+    if (i === index && i !== q.correct) opt.classList.add('no');
+  });
+  if (index === q.correct){ score++; feedbackEl.textContent = '✓ Excellent! '+q.explain; feedbackEl.classList.add('show','ok'); }
+  else { feedbackEl.textContent = '✗ Correct: "'+q.options[q.correct]+'". '+q.explain; feedbackEl.classList.add('show','no'); }
+  nextBtn.disabled = false;
+}
+nextBtn.addEventListener('click', () => {
+  if (currentQ < quizQuestions.length - 1){ currentQ++; renderQuestion(); }
+  else { showResult(); }
+});
+function showResult(){
+  quizContent.style.display = 'none';
+  quizResult.classList.add('show');
+  document.getElementById('scoreNum').textContent = score;
+  const total = quizQuestions.length;
+  const offset = 439 * (1 - score / total);
+  setTimeout(() => { document.getElementById('ringMeter').style.strokeDashoffset = offset; }, 80);
+  let msg = '';
+  if (score === total) msg = "Perfect! You're more than ready.";
+  else if (score >= total * 0.8) msg = "Excellent! Orlando, here you come.";
+  else if (score >= total * 0.6) msg = "Great job! Keep going.";
+  else if (score >= total * 0.4) msg = "Good effort! Let's review.";
+  else msg = "No worries — that's why we practice.";
+  document.getElementById('scoreMsg').textContent = msg;
+}
+function restartQuiz(){
+  currentQ = 0; score = 0; answered = false;
+  quizContent.style.display = 'block';
+  quizResult.classList.remove('show');
+  document.getElementById('ringMeter').style.strokeDashoffset = 439;
+  renderQuestion();
+}
+renderQuestion();
+
+/* ============ INLINE PRACTICE WIDGETS ============ */
+document.querySelectorAll('.pr').forEach(item => {
+  const correctIdx = parseInt(item.dataset.correct);
+  const buttons = item.querySelectorAll('.pr-ch button');
+  buttons.forEach((btn,i) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.disabled = true);
+      buttons[correctIdx].classList.add('ok');
+      if (i !== correctIdx) btn.classList.add('no');
+    });
+  });
+});
+
+/* ============ COUNTDOWN ============ */
+function updateCountdown(){
+  const target = new Date('2026-09-05T00:00:00');
+  const now = new Date();
+  const diff = target - now;
+  const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+  const el = document.getElementById('cdNum');
+  if (days > 0){ el.textContent = days; el.classList.remove('em'); }
+  else { el.textContent = '🌴'; el.classList.add('em'); }
+}
+updateCountdown();
+</script>
+</body>
+</html>
